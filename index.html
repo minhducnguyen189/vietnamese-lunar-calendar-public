@@ -1,502 +1,851 @@
 <!DOCTYPE html>
-<html>
+<html lang="vi" data-skin="vai">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Âm Lịch Việt Nam: lịch âm dương, giờ hoàng đạo, bảy chủ đề</title>
+<meta name="description" content="Lịch âm dương cho điện thoại Android: ngày rằm, mùng 1, giờ và ngày hoàng đạo, đổi ngày giỗ sang dương lịch, tiện ích màn hình chính và bảy giao diện chủ đề. Miễn phí, không quảng cáo, không cần mạng.">
+<meta property="og:title" content="Âm Lịch Việt Nam: một cuốn lịch âm, bảy tấm áo">
+<meta property="og:description" content="Xem ngày âm dương, giờ hoàng đạo, ngày giỗ và ngày lễ ngay trên điện thoại. Không quảng cáo, không cần mạng.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://licham.2dgarden.com/">
+<meta property="og:image" content="https://licham.2dgarden.com/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Màn hình tháng 1/2027 của ứng dụng trong chủ đề Vải, cạnh bảy ô lịch nhỏ là bảy chủ đề.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#3D5A80">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='18 18 72 72'%3E%3Crect x='18' y='18' width='72' height='72' rx='18' fill='%239B2226'/%3E%3Cpath transform='translate(30 27) scale(2.25)' fill='%23E5C36A' d='M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.64-.11 2.4-.33-2.61-1.16-4.4-3.74-4.4-6.67s1.79-5.51 4.4-6.67C13.64 3.11 12.83 3 12 3z'/%3E%3C/svg%3E">
+<script>
+// Put on the visitor's theme before the first paint, and start fetching the one screenshot it needs.
+(function () {
+  var root = document.documentElement, skin, mode;
+  try { skin = localStorage.getItem('alvn-skin'); mode = localStorage.getItem('alvn-theme'); } catch (e) {}
+  if (!/^(mac-dinh|o-lich|so-tay|the-noi|lich-bloc|kinh|vai)$/.test(skin || '')) skin = 'vai';
+  mode = mode === 'dark' ? 'dark' : 'light';
+  root.dataset.skin = skin;
+  root.classList.toggle('dark', mode === 'dark');
+  var hero = document.createElement('link');
+  hero.rel = 'preload'; hero.as = 'image'; hero.fetchPriority = 'high';
+  hero.href = 'assets/shots/' + skin + '-' + mode + '/man-lich.webp';
+  document.head.appendChild(hero);
+})();
+</script>
 <style>@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/QdVPSTAyLFyeg_IDWvOJmVES_Hw4BXoKZA.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/QdVPSTAyLFyeg_IDWvOJmVES_Hw5BXoKZA.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/QdVPSTAyLFyeg_IDWvOJmVES_Hw3BXo.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm86Rb0bcw.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm87Rb0bcw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HTEJm81Rb0.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HToIW86Rb0bcw.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HToIW87Rb0bcw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HToIW81Rb0.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG86Rb0bcw.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG87Rb0bcw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSMIG81Rb0.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSQI286Rb0bcw.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSQI287Rb0bcw.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Be Vietnam Pro';font-style:normal;font-weight:800;font-display:swap;src:url(assets/fonts/QdVMSTAyLFyeg_IDWvOJmVES_HSQI281Rb0.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url(assets/fonts/0QIhMX1D_JOuMw_LLvtLp_A.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url(assets/fonts/0QIhMX1D_JOuMw_LL_tLp_A.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Lora';font-style:italic;font-weight:400 700;font-display:swap;src:url(assets/fonts/0QIhMX1D_JOuMw_LIftL.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/0QIvMX1D_JOuMwX7I-NP.woff2) format('woff2');unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;}@font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/0QIvMX1D_JOuMwT7I-NP.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;}@font-face{font-family:'Lora';font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/0QIvMX1D_JOuMwr7Iw.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;}@font-face{font-family:'Material Symbols Outlined';font-style:normal;font-weight:100 700;font-display:block;src:url(assets/fonts/material-symbols-subset.woff2) format('woff2');}.material-symbols-outlined{font-family:'Material Symbols Outlined';font-weight:normal;font-style:normal;font-size:24px;line-height:1;letter-spacing:normal;text-transform:none;display:inline-block;white-space:nowrap;word-wrap:normal;direction:ltr;-webkit-font-feature-settings:'liga';-webkit-font-smoothing:antialiased;}</style>
+<style>
+/* The page wears the app's own themes. Every colour below is copied from the app's theme definitions,
+   and any element can wear one: <html data-skin> does, and so does each swatch in the picker.
+   Dark is the class `dark` on <html>. */
+:root{--sans:'Be Vietnam Pro',system-ui,sans-serif;--serif:Lora,Georgia,serif;--linen:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAIElEQVR42mP8//+/CgMpwEZDRJwUNhMDiYBx1ElD00kAWugVge0cZK4AAAAASUVORK5CYII=);--twill:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAR0lEQVR42mNgYGDQY4CC////88P4UDYDAwODHhIbDtAF8RtCpMl6DGgKGIhxHgPRJqMZTrzHSTBZDyWYSPE4DYMUPfJo4nEAmPN0KTENRbIAAAAASUVORK5CYII=);--satin:url(data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAwAAAAMCAYAAABWdVznAAAAIklEQVR42mNgQACp////8xLLp51iBpIUMzBIMYz6YVD4AQAP2nER34E5lwAAAABJRU5ErkJggg==)}
+
+[data-skin]{--face:var(--sans);--weave:none;--sf-weave:none;--sf-bd:0 solid transparent;--sf-sh:none;--bar-bd:0 solid transparent;--gap:16px;--rc:999px;--h-track:-.02em}
+[data-skin=mac-dinh]{--page:#FCFCFD;--ink:#1B1B1D;--mut:#48464A;--rule:#CAC7CB;--red:#B3261E;--fill:#B3261E;--on-fill:#fff;--today:#B3261E;--on-today:#fff;--sf:#F2F0F4;--raised:#E6E3E9;--bar:#EFEDF1;--on-bar:#48464A;--sel:#B3261E;--on-sel:#fff;--good:#2E7D32;--ram:#B3261E;--le:#B3261E;--one:#1560A8;--own:#2E7D32;--r:26px}
+[data-skin=o-lich]{--page:#FCFCFD;--ink:#1B1B1D;--mut:#48464A;--rule:#CAC7CB;--red:#B3261E;--fill:#B3261E;--on-fill:#fff;--today:#B3261E;--on-today:#fff;--sf:#E9E7EB;--raised:#DEDBE1;--bar:#E9E7EB;--on-bar:#48464A;--sel:#B3261E;--on-sel:#fff;--good:#2E7D32;--ram:#B3261E;--le:#B3261E;--one:#1560A8;--own:#2E7D32;--r:8px;--rc:8px;--gap:6px}
+[data-skin=so-tay]{--page:#F5EDDD;--ink:#3A2E24;--mut:#6B4F35;--rule:#C9A998;--red:#C0261C;--fill:#C0261C;--on-fill:#FFF6E9;--today:#C0261C;--on-today:#FFF6E9;--sf:#FBF6EC;--raised:#EFE4CF;--bar:#FBF6EC;--on-bar:#6B4F35;--sel:#C0261C;--on-sel:#FFF6E9;--good:#2E7D32;--ram:#C0261C;--le:#C0261C;--one:#12507F;--own:#2E6B34;--r:12px;--face:var(--serif);--h-track:-.005em;--sf-bd:1px dashed var(--rule);--bar-bd:1px dashed var(--rule)}
+[data-skin=the-noi]{--page:#E4E1E7;--ink:#1B1B1D;--mut:#48464A;--rule:#CAC7CB;--red:#B3261E;--fill:#B3261E;--on-fill:#fff;--today:#B3261E;--on-today:#fff;--sf:#fff;--raised:#EFEDF1;--bar:#fff;--on-bar:#48464A;--sel:#B3261E;--on-sel:#fff;--good:#2E7D32;--ram:#B3261E;--le:#B3261E;--one:#12507F;--own:#2E6B34;--r:16px;--gap:20px;--sf-sh:0 1px 3px rgba(27,27,29,.22),0 4px 10px rgba(27,27,29,.1)}
+[data-skin=lich-bloc]{--page:#FFFDF8;--ink:#241F1D;--mut:#6E4A28;--rule:#D9BFA6;--red:#A8281F;--fill:#A8281F;--on-fill:#FFF3E4;--today:#A8281F;--on-today:#FFF3E4;--band:#A8281F;--on-band:#FFF3E4;--sf:#FFFDF8;--raised:#F7E8D5;--bar:#FFF3E4;--on-bar:#6E4A28;--sel:#A8281F;--on-sel:#FFF3E4;--good:#2E7D32;--ram:#B3261E;--le:#B3261E;--one:#1560A8;--own:#2E6B34;--r:12px;--rc:8px;--face:var(--serif);--h-track:-.005em;--sf-bd:1.5px solid #A8281F;--bar-bd:1.5px solid #A8281F}
+[data-skin=kinh]{--page:#EADBCB;--ink:#1F2430;--mut:#31384A;--rule:rgba(31,36,48,.2);--red:#B0241E;--fill:#B3261E;--on-fill:#fff;--today:#B3261E;--on-today:#fff;--sf:rgba(255,255,255,.5);--raised:rgba(255,255,255,.6);--bar:rgba(250,243,238,.985);--on-bar:#31384A;--sel:#fff;--on-sel:#B0241E;--good:#2A5536;--ram:#E8AA46;--le:#862D2A;--one:#257347;--own:#1E4D82;--r:22px;--sf-bd:1px solid rgba(255,255,255,.8);--bar-bd:1px solid rgba(255,255,255,.9)}
+[data-skin=vai]{--page:#E8DFCF;--ink:#2F2A26;--mut:#534A42;--rule:#BBAE9C;--red:#A83226;--fill:#C23B2F;--on-fill:#FFF6E8;--today:#C23B2F;--on-today:#FFF6E8;--sf:#F7F1E4;--raised:#D8CFC0;--bar:#3D5A80;--on-bar:#F1F4F9;--sel:#E2B348;--on-sel:#2F2A26;--good:#336C31;--ram:#E2B348;--le:#A83226;--one:#447A40;--own:#1560A8;--r:16px;--rc:14px;--gap:14px;--weave:var(--linen);--sf-weave:var(--linen);--sf-sh:0 1px 2px rgba(47,42,38,.35),0 3px 7px rgba(47,42,38,.16);--stitch:#9A8A78;--fill-stitch:#F5E3C8;--bar-stitch:#E8C66A;--denim:#3D5A80;--on-denim:#F1F4F9;--gold:#E2B348;--on-gold:#2F2A26;--gold-stitch:#8A5E12;--moss:#447A40;--on-moss:#fff;--moss-stitch:#DCEBC9}
+
+.dark[data-skin=mac-dinh],.dark [data-skin=mac-dinh]{--page:#141315;--ink:#E6E1E6;--mut:#CAC5CB;--rule:#48464A;--red:#FF6A5F;--fill:#FF5449;--on-fill:#1B1B1D;--today:#C4362C;--sf:#201F22;--raised:#2F2D31;--bar:#201F22;--on-bar:#CAC5CB;--sel:#FF5449;--on-sel:#1B1B1D;--good:#A6D6A1;--ram:#FF5449;--le:#FF5449;--one:#A2C9FF;--own:#A6D6A1}
+.dark[data-skin=o-lich],.dark [data-skin=o-lich]{--page:#141315;--ink:#E6E1E6;--mut:#CAC5CB;--rule:#48464A;--red:#FF7D73;--fill:#FF5E52;--on-fill:#1B1B1D;--today:#C4362C;--sf:#2B292D;--raised:#38353A;--bar:#2B292D;--on-bar:#CAC5CB;--sel:#FF5E52;--on-sel:#1B1B1D;--good:#A6D6A1;--ram:#FF5E52;--le:#FF5E52;--one:#A2C9FF;--own:#A6D6A1}
+.dark[data-skin=so-tay],.dark [data-skin=so-tay]{--page:#191613;--ink:#EFE6D8;--mut:#D8B98A;--rule:#6A5A45;--red:#FF8A80;--fill:#FF8A80;--on-fill:#231F1C;--today:#C0261C;--sf:#231F1C;--raised:#322C27;--bar:#231F1C;--on-bar:#D8B98A;--sel:#FF8A80;--on-sel:#231F1C;--good:#A6D6A1;--ram:#FF8A80;--le:#FF8A80;--one:#A2C9FF;--own:#A6D6A1}
+.dark[data-skin=the-noi],.dark [data-skin=the-noi]{--page:#151417;--ink:#E6E1E6;--mut:#CAC5CB;--rule:#48464A;--red:#FF7D73;--fill:#FF5449;--on-fill:#1B1B1D;--today:#C4362C;--sf:#2A282D;--raised:#38353C;--bar:#2A282D;--on-bar:#CAC5CB;--sel:#FF5449;--on-sel:#1B1B1D;--good:#A6D6A1;--ram:#FFB4AB;--le:#FFB4AB;--one:#A2C9FF;--own:#A6D6A1;--sf-sh:0 1px 3px rgba(0,0,0,.6),0 4px 12px rgba(0,0,0,.35)}
+.dark[data-skin=lich-bloc],.dark [data-skin=lich-bloc]{--page:#181412;--ink:#F2E7DA;--mut:#D8B98A;--rule:#5A4A3C;--red:#FF8A80;--fill:#FF8A80;--on-fill:#231F1C;--today:#A8281F;--band:#7A1F18;--sf:#1F1B19;--raised:#342B27;--bar:#2A2320;--on-bar:#D8B98A;--sel:#FF8A80;--on-sel:#231F1C;--good:#A6D6A1;--ram:#FF8A80;--le:#FF8A80;--one:#A2C9FF;--own:#A6D6A1;--sf-bd:1.5px solid #8E2A21;--bar-bd:1.5px solid #8E2A21}
+.dark[data-skin=kinh],.dark [data-skin=kinh]{--page:#10131B;--ink:#F2F3F7;--mut:#CDD1DA;--rule:rgba(255,255,255,.18);--red:#FF9B8D;--fill:#B92C26;--on-fill:#fff;--today:#B92C26;--sf:rgba(22,26,36,.62);--raised:rgba(60,66,84,.6);--bar:rgba(28,32,44,.985);--on-bar:#CDD1DA;--sel:rgba(255,255,255,.14);--on-sel:#FF9B8D;--good:#A6D6A1;--ram:#D9A345;--le:#FF9B8D;--one:#2F8A56;--own:#A2C9FF;--sf-bd:1px solid rgba(255,255,255,.16);--bar-bd:1px solid rgba(255,255,255,.16)}
+.dark[data-skin=vai],.dark [data-skin=vai]{--page:#1F2C42;--ink:#EDE6D8;--mut:#C9CDD6;--rule:#566684;--red:#F19482;--fill:#B8402F;--on-fill:#FFF6E8;--today:#B8402F;--sf:#2E4060;--raised:#3A4A66;--bar:#141C2B;--on-bar:#D3D7DF;--sel:#D8A42B;--on-sel:#1A1408;--good:#A6D6A1;--ram:#D8A42B;--le:#F19482;--one:#5C9A57;--own:#A2C9FF;--weave:var(--twill);--sf-weave:var(--twill);--sf-sh:0 1px 2px rgba(0,0,0,.5),0 3px 8px rgba(0,0,0,.3);--stitch:#E0B04A;--fill-stitch:#F2D490;--bar-stitch:#E0B04A;--denim:#141C2B;--on-denim:#EDE6D8;--gold:#D8A42B;--on-gold:#1A1408;--gold-stitch:#6E4A0E;--moss:#3B6B38}
+
+/* ---------- Base ---------- */
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:100px;-webkit-text-size-adjust:100%;color-scheme:light}
+html.dark{color-scheme:dark}
+body{margin:0;background:var(--page) var(--weave);color:var(--ink);font:400 1.0625rem/1.6 var(--face);-webkit-font-smoothing:antialiased;image-rendering:pixelated}
+h1,h2,h3,p,ul,dl,dd,figure,fieldset,legend{margin:0;padding:0;border:0}
+ul{list-style:none}
+h1,h2,h3{font-weight:700;letter-spacing:var(--h-track);text-wrap:balance}
+p{text-wrap:pretty}
+img,svg{display:block;max-width:100%}
+img{height:auto;image-rendering:auto}
+button{font:inherit;color:inherit;letter-spacing:inherit}
+a{color:var(--red);text-underline-offset:.18em}
+::selection{background:var(--fill);color:var(--on-fill)}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{width:100%;max-width:1160px;margin-inline:auto;padding-inline:clamp(20px,4vw,40px)}
+.ic{font-family:'Material Symbols Outlined';font-weight:400;font-size:24px;line-height:1;letter-spacing:normal;white-space:nowrap;direction:ltr;-webkit-font-feature-settings:'liga';font-feature-settings:'liga'}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:16px;top:-80px;z-index:60;padding:12px 18px;border-radius:0 0 12px 12px;background:var(--fill);color:var(--on-fill);font-weight:600}
+.skip:focus{top:0}
+section{padding-block:clamp(40px,5.4vw,76px)}
+h2{font-size:clamp(1.75rem,1.1rem + 2.5vw,2.75rem);line-height:1.2}
+h3{font-size:1.3rem;line-height:1.3}
+.lead{margin-top:16px;max-width:38em;color:var(--mut)}
+.wide-p{font-size:1.125rem}
+
+/* Kính: the coloured light sits behind the whole app, so it stays put while the page scrolls. */
+html[data-skin=kinh]{background:var(--page)}
+[data-skin=kinh] body{background:none}
+[data-skin=kinh] body::before{content:"";position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(circle calc(63px + 9.5vw) at 56% 66%,rgba(110,91,176,.22),rgba(110,91,176,0)),
+  radial-gradient(circle calc(122px + 18vw) at 12% 91%,rgba(46,154,144,.32),rgba(46,154,144,0)),
+  radial-gradient(circle calc(107px + 16vw) at 91% 43%,rgba(232,154,46,.45),rgba(232,154,46,0)),
+  radial-gradient(circle calc(100px + 15vw) at 10% 2%,rgba(224,68,58,.55),rgba(224,68,58,0)),
+  linear-gradient(150deg,#F0DAD2,#E9D8C0,#CFE2DF)}
+.dark[data-skin=kinh] body::before{background:
+  radial-gradient(circle calc(63px + 9.5vw) at 56% 66%,rgba(110,90,180,.45),rgba(110,90,180,0)),
+  radial-gradient(circle calc(122px + 18vw) at 12% 91%,rgba(47,130,124,.45),rgba(47,130,124,0)),
+  radial-gradient(circle calc(107px + 16vw) at 91% 43%,rgba(212,150,60,.36),rgba(212,150,60,0)),
+  radial-gradient(circle calc(100px + 15vw) at 10% 2%,rgba(200,48,42,.6),rgba(200,48,42,0)),#10131B}
+
+/* A surface: whatever the theme uses for a card. */
+.sf{position:relative;background:var(--sf) var(--sf-weave);border:var(--sf-bd);border-radius:var(--r);box-shadow:var(--sf-sh)}
+/* Vải sews everything on. */
+[data-skin=vai] :is(.sf,.btn,.soon,.bar-in,.links a[aria-current])::after{content:"";position:absolute;inset:5px;border:1.5px dashed var(--stitch);border-radius:calc(var(--r) - 5px);pointer-events:none}
+[data-skin=vai] .btn::after{border-color:var(--fill-stitch);border-radius:calc(var(--rc) - 4px);inset:4px}
+[data-skin=vai] .soon::after{border-radius:calc(var(--rc) - 4px);inset:4px}
+[data-skin=vai] .bar-in::after{border-color:var(--bar-stitch)}
+[data-skin=vai] .links a[aria-current]::after{border-color:var(--gold-stitch);border-radius:9px;inset:3px}
+
+/* ---------- Header: the app's bottom bar, moved to the top ---------- */
+.bar{position:sticky;top:0;z-index:50;height:72px}
+.bar-in{position:relative;height:100%;background:var(--bar) var(--bar-weave,none);color:var(--on-bar);border-bottom:var(--bar-bd)}
+.bar-row{display:flex;align-items:center;gap:8px;height:100%}
+.brand{display:flex;align-items:center;gap:11px;min-height:44px;margin-right:auto;color:var(--ink);text-decoration:none;font-weight:700;font-size:1.125rem;letter-spacing:var(--h-track)}
+.brand svg{width:36px;height:36px;border-radius:10px;flex:none}
+.links{display:flex;gap:4px}
+.links a{position:relative;display:flex;align-items:center;min-height:44px;padding:0 16px;border-radius:var(--rc);color:var(--on-bar);text-decoration:none;font-weight:600;font-size:.9375rem}
+.links a:hover{background:color-mix(in srgb,var(--on-bar) 14%,transparent)}
+.links a[aria-current]{background:var(--sel);color:var(--on-sel)}
+.round{display:grid;place-items:center;flex:none;width:44px;height:44px;padding:0;border:0;border-radius:var(--rc);background:none;color:var(--on-bar);cursor:pointer}
+.round:hover{background:color-mix(in srgb,var(--on-bar) 14%,transparent)}
+.burger{display:none}
+.burger i{display:block;width:20px;height:2px;border-radius:2px;background:currentColor;transition:transform .2s}
+.burger i+i{margin-top:6px}
+.burger[aria-expanded=true] i{transform:translateY(4px) rotate(45deg)}
+.burger[aria-expanded=true] i+i{transform:translateY(-4px) rotate(-45deg)}
+/* Vải and Kính float their bar. */
+[data-skin=vai] .bar,[data-skin=kinh] .bar{padding:8px clamp(8px,2vw,24px) 0}
+[data-skin=vai] .bar-in,[data-skin=kinh] .bar-in{max-width:1160px;margin-inline:auto;border:var(--bar-bd)}
+[data-skin=vai] .bar-row,[data-skin=kinh] .bar-row{padding-inline:20px 12px}
+[data-skin=vai] .bar-in{--bar-weave:var(--twill);border-radius:18px;box-shadow:0 2px 6px rgba(0,0,0,.3)}
+[data-skin=kinh] .bar-in{border-radius:999px;box-shadow:0 4px 18px rgba(31,36,48,.16)}
+[data-skin=vai] .brand{color:var(--on-bar)}
+[data-skin=vai] .links a:not([aria-current]):hover,[data-skin=vai] .round:hover{background:rgba(255,255,255,.12)}
+[data-skin=vai] .links a[aria-current]{background:var(--sel) var(--satin)}
+[data-skin=vai] .bar :focus-visible{outline-color:var(--on-bar)}
+[data-skin=the-noi] .bar-in{box-shadow:0 1px 6px rgba(27,27,29,.18)}
+
+/* ---------- Hero ---------- */
+.hero{padding-block:clamp(28px,3.6vw,48px) clamp(36px,4.6vw,64px)}
+.hero-in{display:grid;grid-template:1fr auto auto 1fr/minmax(0,1fr) auto;column-gap:clamp(40px,6vw,84px)}
+.say{grid-area:2/1}
+.pick{grid-area:3/1;margin-top:clamp(28px,3.4vw,40px);min-width:0}
+.hand{grid-area:1/2/5/3}
+h1{font-size:clamp(2.1rem,1.1rem + 4vw,4rem);line-height:1.14}
+h1 em{font-style:normal;color:var(--red)}
+.say .lead{margin-top:18px;font-size:clamp(1.0625rem,1rem + .4vw,1.1875rem);max-width:33em}
+.get{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:24px}
+.get small{font-size:.9375rem;color:var(--mut)}
+.btn,.soon{position:relative;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:8px 24px 8px 18px;border-radius:var(--rc);font-weight:600;font-size:1.0625rem}
+.btn{background:var(--fill);color:var(--on-fill);text-decoration:none}
+.btn:hover{background:color-mix(in srgb,var(--fill) 86%,var(--ink))}
+.soon{background:var(--raised);color:var(--ink)}
+[data-skin=vai] .btn{background-image:var(--satin);box-shadow:var(--sf-sh)}
+[data-skin=vai] .soon{background:var(--sf) var(--sf-weave)}
+[data-skin=so-tay] .soon{border:1px dashed var(--mut);background:none}
+[data-skin=lich-bloc] .soon{border:1.5px solid var(--red);background:none}
+
+.pick legend{font-weight:700;font-size:1.0625rem}
+.pick p{color:var(--mut);font-size:.9375rem}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px 14px;margin-top:14px}
+.tile{position:relative;display:block;cursor:pointer;border:0;padding:0;background:none;text-align:center;font-size:.9375rem;font-weight:500;line-height:1.35;color:var(--ink)}
+.tile input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.tile b{display:block;margin-top:9px;font-weight:inherit}
+.tile:is(:has(:checked),[aria-checked=true]) b{font-weight:700}
+.mini{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));align-content:center;gap:3px;height:88px;padding:8px;border-radius:14px;background:var(--page) var(--weave);color:var(--ink);font:600 .8125rem/1 var(--face);font-variant-numeric:tabular-nums;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 18%,transparent);image-rendering:pixelated;transition:transform .16s}
+.tile:hover .mini{transform:translateY(-2px)}
+.tile:active .mini{transform:none}
+.mini i{display:grid;place-items:center;height:32px;font-style:normal;border-radius:var(--mr,8px);background:var(--mc,none);border:1px solid transparent}
+.mini .t{background:var(--today);color:var(--on-today)}
+.mini .e{color:color-mix(in srgb,var(--own) 86%,var(--ink));background:color-mix(in srgb,var(--own) 13%,var(--mc,transparent))}
+.mini[data-skin=mac-dinh]{--mr:50%}
+.mini[data-skin=mac-dinh] :is(.t,.e){width:29px;height:29px;place-self:center}
+.mini[data-skin=o-lich]{--mc:var(--sf);--mr:4px}
+.mini[data-skin=o-lich] .e{color:color-mix(in srgb,var(--own) 74%,var(--ink))}
+.mini[data-skin=so-tay]{gap:0 3px}
+.mini[data-skin=so-tay] i:nth-child(-n+4){box-shadow:0 1px 0 -.5px var(--rule)}
+.mini[data-skin=so-tay]::before{content:"";position:absolute;inset:5px;border:1px dashed var(--mut);border-radius:9px;opacity:.6}
+.mini[data-skin=the-noi] i{box-shadow:0 1px 3px rgba(0,0,0,.28)}
+.mini[data-skin=the-noi]{--mc:var(--sf);gap:5px}
+.mini[data-skin=lich-bloc]{padding:20px 0 0;gap:0;align-content:stretch;grid-auto-rows:minmax(0,1fr);box-shadow:0 0 0 1.5px var(--band)}
+.mini[data-skin=lich-bloc]::before{content:"";position:absolute;inset:0 0 auto;height:19px;border-radius:13px 13px 0 0;background:var(--band)}
+.mini[data-skin=lich-bloc] i{height:auto;border-radius:0;border:solid var(--rule);border-width:1px 1px 0 0;font-weight:700}
+.mini[data-skin=lich-bloc] i:nth-child(4n){border-right:0}
+.mini[data-skin=kinh]{--mc:rgba(255,255,255,.34);background:radial-gradient(circle at 8% 4%,rgba(224,68,58,.6),rgba(224,68,58,0) 52%),radial-gradient(circle at 96% 40%,rgba(232,154,46,.55),rgba(232,154,46,0) 50%),radial-gradient(circle at 14% 100%,rgba(46,154,144,.5),rgba(46,154,144,0) 56%),#EADBCB}
+.mini[data-skin=kinh] i{border-color:rgba(255,255,255,.6)}
+.dark .mini[data-skin=kinh]{--mc:rgba(255,255,255,.07);background:radial-gradient(circle at 8% 4%,rgba(200,48,42,.8),rgba(200,48,42,0) 52%),radial-gradient(circle at 96% 40%,rgba(212,150,60,.5),rgba(212,150,60,0) 50%),radial-gradient(circle at 14% 100%,rgba(47,130,124,.6),rgba(47,130,124,0) 56%),#10131B}
+.dark .mini[data-skin=kinh] i{border-color:rgba(255,255,255,.14)}
+.mini[data-skin=vai]{gap:5px}
+.mini[data-skin=vai] .t{background:var(--today) var(--satin);border:1px dashed var(--fill-stitch);box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.mini[data-skin=vai] .e{background:none;border:1.5px dashed var(--own)}
+.night .mini{display:grid;grid-template-columns:none;place-items:center;background:#1D1B20;color:#F2E7DA;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 28%,transparent)}
+.night{align-self:start}
+.night .ic{font-size:32px}
+.tile :checked+.mini,.night[aria-checked=true] .mini{outline:3px solid var(--red);outline-offset:3px}
+.tile :checked+.mini::after,.night[aria-checked=true] .mini::after{content:"";position:absolute;right:-9px;top:-9px;width:24px;height:24px;border-radius:50%;background:var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m7 12.5 3.4 3.4L17 9'/%3E%3C/svg%3E") center/100%}
+.dark :is(.tile :checked+.mini,.night[aria-checked=true] .mini)::after{background-color:var(--today)}
+.tile :focus-visible+.mini,.night:focus-visible .mini{outline:3px solid var(--ink);outline-offset:3px}
+.night:focus-visible{outline:0}
+
+.hand{display:flex;flex-direction:column;align-items:center}
+.phone{position:relative;width:clamp(250px,calc((100svh - 160px)/2.3),340px);padding:2.7%;border-radius:13.6%/6.2%;background:#17161A;box-shadow:0 0 0 1.5px #47444B,0 2px 6px rgba(0,0,0,.3),0 28px 56px -18px rgba(30,16,8,.45)}
+.screen{position:relative;overflow:hidden;border-radius:11.6%/5.2%;aspect-ratio:1080/2424;background:var(--page)}
+.screen img{width:100%;height:100%}
+.keys{position:absolute;inset:88% 2% auto;height:9%;display:grid;grid-template-columns:repeat(5,1fr)}
+.keys button{padding:0;border:0;border-radius:16px;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.keys button:hover{background:rgba(128,128,128,.18)}
+.keys button:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.hand figcaption{width:min(300px,100%);min-height:3.1em;margin-top:18px;text-align:center;font-size:.9375rem;line-height:1.5;color:var(--mut);text-wrap:balance}
+
+/* ---------- Patches ---------- */
+.quilt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gap);margin-top:clamp(28px,4vw,44px)}
+.patch{--pad:clamp(20px,2.3vw,28px);display:flex;flex-direction:column;padding:var(--pad);color:var(--ink)}
+.patch.two{grid-column:span 2}
+.patch p{margin-top:10px;color:var(--mut)}
+.shot{margin-top:auto;padding-top:20px}
+.shot img{width:100%;border-radius:calc(var(--r)*.62);box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 16%,transparent)}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:calc(var(--gap) + 2px)}
+.marks{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:14px;font-size:.9375rem;color:var(--mut)}
+.marks li{display:flex;align-items:center;gap:8px}
+.marks i{width:12px;height:12px;border-radius:50%;background:var(--k)}
+.marks .line{width:20px;height:4px;border-radius:2px}
+/* Lịch bloc: each card is a page with its red title band. */
+[data-skin=lich-bloc] .sf{overflow:hidden}
+[data-skin=lich-bloc] :is(.patch,.plan)>h3{margin:calc(var(--pad)*-1) calc(var(--pad)*-1) 6px;padding:14px var(--pad);background:var(--band);color:var(--on-band)}
+[data-skin=so-tay] :is(.patch p,.lead,.pick p){font-style:italic}
+/* Vải: every patch is cut from a different cloth. */
+[data-skin=vai] .denim{--sf:var(--denim);--ink:var(--on-denim);--mut:var(--on-denim);--stitch:var(--bar-stitch);--sf-weave:var(--twill)}
+[data-skin=vai] .gold{--sf:var(--gold);--ink:var(--on-gold);--mut:var(--on-gold);--stitch:var(--gold-stitch);--sf-weave:var(--satin)}
+[data-skin=vai] .moss{--sf:var(--moss);--ink:var(--on-moss);--mut:var(--on-moss);--stitch:var(--moss-stitch);--sf-weave:var(--satin)}
+[data-skin=vai] .rose{--sf:var(--fill);--ink:var(--on-fill);--mut:var(--on-fill);--stitch:var(--fill-stitch);--sf-weave:var(--satin)}
+[data-skin=vai] .patch h3{font-size:1.36rem}
+
+/* ---------- Widgets ---------- */
+.homes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);margin-top:clamp(28px,4vw,44px)}
+.home-in{padding:clamp(14px,1.7vw,20px);border-radius:clamp(26px,3vw,38px);background:var(--wall,var(--raised)) var(--wall-weave,none);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ink) 12%,transparent)}
+.homes figcaption{margin-top:14px;font-size:.9375rem;color:var(--mut)}
+[data-skin=vai] .home-in{--wall:var(--denim);--wall-weave:var(--twill)}
+[data-skin=the-noi] .home-in{--wall:#CFCAD5}
+.dark[data-skin=the-noi] .home-in{--wall:#242227}
+[data-skin=so-tay] .home-in{--wall:#E6D8BC}
+.dark[data-skin=so-tay] .home-in{--wall:#3B332C}
+[data-skin=lich-bloc] .home-in{--wall:#EFD9BD}
+.dark[data-skin=lich-bloc] .home-in{--wall:#3B2C26}
+[data-skin=kinh] .home-in{--wall:rgba(255,255,255,.28)}
+.dark[data-skin=kinh] .home-in{--wall:rgba(255,255,255,.05)}
+
+/* ---------- Landscape ---------- */
+.land{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,9fr);gap:clamp(32px,5vw,64px);align-items:center}
+.phone.flat{width:100%;padding:8px;border-radius:clamp(20px,3vw,36px)}
+.flat .screen{aspect-ratio:1400/624;border-radius:clamp(13px,2.4vw,28px)}
+.small-things{margin-top:24px;display:grid;gap:14px}
+.small-things dt{font-weight:700}
+.small-things dd{color:var(--mut)}
+
+/* ---------- Free and Pro ---------- */
+.plans{display:grid;grid-template-columns:5fr 7fr;gap:var(--gap);margin-top:clamp(28px,4vw,44px)}
+.plan{--pad:clamp(22px,2.8vw,36px);padding:var(--pad);color:var(--ink)}
+.plan>h3{font-size:1.5rem}
+.plan .terms{color:var(--mut)}
+.price{color:var(--price,var(--red));font-weight:700;font-size:clamp(2rem,1.5rem + 1.8vw,2.75rem);line-height:1.2;letter-spacing:var(--h-track);margin-top:6px}
+.ticks{display:grid;gap:13px;margin-top:22px}
+.ticks li{position:relative;padding-left:32px}
+.ticks li::before{content:"";position:absolute;left:0;top:.32em;width:19px;height:11px;margin-top:-1px;border:solid var(--good);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg) scale(.72);transform-origin:40% 60%}
+.pros{display:grid;grid-template-columns:1fr 1fr;gap:20px clamp(20px,2.6vw,34px);margin-top:24px}
+.pros dt{font-weight:700}
+.pros dd{color:var(--mut);font-size:1rem;line-height:1.55}
+.dyes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.dyes li{width:26px;height:26px;border-radius:min(var(--rc),13px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+[data-skin=vai] .pro{--price:#F6D98A}
+
+/* ---------- Vietnamese time ---------- */
+.true{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:center}
+.true p+p{margin-top:14px}
+.tbl{padding:clamp(18px,2.2vw,28px)}
+table{width:100%;border-collapse:collapse}
+tbody{font-variant-numeric:tabular-nums}
+caption{padding-bottom:10px;text-align:left;font-weight:700;font-size:1.15rem}
+th,td{padding:13px 8px;text-align:left;border-top:1px solid var(--rule)}
+thead th{font-size:.9375rem;font-weight:600;color:var(--mut);border-top:0}
+tbody th{font-weight:500;color:var(--mut)}
+td{font-size:1.25rem;font-weight:600}
+td.vn{color:var(--red)}
+
+/* ---------- Questions ---------- */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(24px,4vw,56px);align-items:start}
+.asks{padding:clamp(6px,1vw,12px) clamp(18px,2.6vw,32px)}
+details+details{border-top:1px solid var(--rule)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding-block:14px;font-weight:600;font-size:1.0938rem;line-height:1.4;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary .ic{flex:none;color:var(--red);transition:transform .2s}
+details[open] summary .ic{transform:rotate(180deg)}
+details p{padding-bottom:20px;color:var(--mut);max-width:42em}
+
+/* ---------- Closing: the phone slips into a pocket ---------- */
+.last{padding-bottom:0;overflow:hidden}
+.last-in{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(32px,6vw,84px);align-items:end}
+.last-say{padding-bottom:clamp(48px,7vw,96px);align-self:center}
+.last h2{font-size:clamp(2rem,1.1rem + 3.4vw,3.4rem);line-height:1.16}
+.pocket{position:relative;width:clamp(280px,30vw,380px);height:clamp(360px,36vw,440px)}
+.pocket .phone{position:absolute;left:50%;top:0;width:68%;margin-left:-34%;padding:1.85%}
+.pocket-front{position:absolute;inset:52% 0 -6px;border-radius:calc(var(--r)*.5) calc(var(--r)*.5) 0 0;border-bottom:0}
+.pocket-front::before{content:"";position:absolute;inset:0 0 auto;height:34px;border-bottom:1px solid var(--rule)}
+.pocket-front svg{position:absolute;left:50%;top:calc(50% + 14px);width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:18px}
+[data-skin=vai] .pocket-front svg{outline:1.5px dashed var(--stitch);outline-offset:4px}
+[data-skin=kinh] .pocket-front{background:#F1E4DA}
+.dark[data-skin=kinh] .pocket-front{background:#1A1E29}
+[data-skin=lich-bloc] .pocket-front::before{background:var(--band)}
+[data-skin=vai] .pocket-front{--sf:var(--denim);--sf-weave:var(--twill);--stitch:var(--bar-stitch)}
+[data-skin=vai] .pocket-front::before{border-bottom:1.5px dashed var(--stitch);inset-inline:6px}
+
+/* ---------- Footer ---------- */
+.foot{position:relative;background:var(--bar) var(--foot-weave,none);color:var(--on-bar);border-top:var(--bar-bd);padding-block:36px}
+[data-skin=vai] .foot{--foot-weave:var(--twill)}
+.foot .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;font-size:.9375rem}
+.foot .brand{font-size:1.0625rem}
+.foot a:not(.brand){display:inline-flex;align-items:center;min-height:44px;color:inherit}
+.foot a:not(.brand):hover{text-decoration-thickness:2px}
+.foot .end{width:100%}
+[data-skin=vai] .foot :focus-visible{outline-color:var(--on-bar)}
+
+/* ---------- Smaller screens ---------- */
+@media (max-width:1000px){
+  .hero-in{grid-template:auto auto/minmax(0,1fr) auto;row-gap:36px;column-gap:clamp(28px,5vw,56px)}
+  .say{grid-area:1/1/2/3}
+  .pick{grid-area:2/1;margin-top:0}
+  .hand{grid-area:2/2}
+  .tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mini{height:100px}
+  .quilt{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .patch.send{grid-column:span 2;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);grid-template-rows:auto 1fr;column-gap:28px}
+  .send h3,.send p{grid-column:1}
+  .send .shot{grid-area:1/2/3/3;margin:0;padding:0}
+  [data-skin=lich-bloc] .patch.send{grid-template-rows:auto auto 1fr}
+  [data-skin=lich-bloc] .patch.send h3{grid-column:1/3}
+  [data-skin=lich-bloc] .send .shot{grid-area:2/2/4/3;padding-top:12px}
+  .land,.true{grid-template-columns:minmax(0,1fr)}
+  .small-things{grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .plans,.faq{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:860px){
+  .burger{display:grid;align-content:center;justify-items:center}
+  .links{position:absolute;top:calc(100% + 8px);right:0;left:0;display:none;flex-direction:column;padding:10px;background:var(--bar) var(--bar-weave,none);border-radius:var(--r);box-shadow:0 12px 32px rgba(0,0,0,.28)}
+  .links[data-open=true]{display:flex}
+  .links a{min-height:50px;font-size:1.0625rem}
+  .bar-in{z-index:1}
+  html:not([data-skin=vai]):not([data-skin=kinh]) .links{top:100%;border-radius:0 0 18px 18px}
+  .homes{grid-template-columns:repeat(3,min(74vw,320px));margin-inline:calc(clamp(20px,4vw,40px)*-1);padding-inline:clamp(20px,4vw,40px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:clamp(20px,4vw,40px);padding-bottom:8px;scrollbar-width:thin}
+  .homes figure{scroll-snap-align:start}
+}
+@media (max-width:640px){
+  .hero-in{grid-template-columns:minmax(0,1fr);gap:0}
+  .say{grid-area:1/1}
+  .pick{grid-area:2/1;margin-top:30px}
+  .hand{grid-area:3/1;margin-top:34px}
+  .hand .phone{width:min(76vw,320px)}
+  .tiles{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 10px}
+  .tile{font-size:.875rem}
+  .mini{height:72px;padding:5px;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;font-size:.75rem}
+  .mini .x{display:none}
+  .mini i{height:27px}
+  .mini[data-skin=mac-dinh] :is(.t,.e){width:25px;height:25px}
+  .mini[data-skin=lich-bloc]{padding-top:15px}
+  .mini[data-skin=lich-bloc]::before{height:14px}
+  .mini[data-skin=lich-bloc] .e{border-bottom-right-radius:13px}
+  .mini[data-skin=lich-bloc] i:nth-child(4n+3){border-right:0}
+  .mini[data-skin=so-tay] i:nth-child(-n+4){box-shadow:none}
+  .quilt{grid-template-columns:minmax(0,1fr)}
+  .patch.two,.patch.send{grid-column:auto}
+  .patch.send{display:flex}
+  .patch:not(.two):not(.send) .shot img,.pair img{aspect-ratio:8/7;object-fit:cover;object-position:top}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  h2 br{display:none}
+  [data-skin=lich-bloc] .send .shot,.send .shot{padding-top:20px}
+  .small-things,.pros{grid-template-columns:minmax(0,1fr)}
+  .last-in{grid-template-columns:minmax(0,1fr);justify-items:center}
+  .last-say{padding-bottom:0;justify-self:start}
+  .pocket{height:340px}
+  .get small{width:100%}
+}
+@media (max-width:350px){
+  .tiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .bar-row{gap:0}
+  .brand{gap:9px;font-size:1rem}
+}
+
+/* Changing theme opens the new one out from the swatch that was touched. */
+::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important;animation:none!important}
+}
+</style>
 <script src="assets/js/react.production.min.js"></script>
 <script src="assets/js/react-dom.production.min.js"></script>
 <script src="./support.js"></script>
-<template id="__bundler_thumbnail" data-bg-color="#B3261E">
-<svg viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
-<rect x="26" y="34" width="68" height="60" rx="12" fill="#FFFFFF"/>
-<path d="M26 46 C26 39.4 31.4 34 38 34 L82 34 C88.6 34 94 39.4 94 46 L94 54 L26 54 Z" fill="#F2C879"/>
-<rect x="38" y="26" width="7" height="16" rx="3.5" fill="#FFFFFF"/>
-<rect x="75" y="26" width="7" height="16" rx="3.5" fill="#FFFFFF"/>
-<circle cx="60" cy="74" r="12" fill="#B3261E"/>
+<template id="__bundler_thumbnail" data-bg-color="#9B2226">
+<svg viewBox="0 0 108 108" xmlns="http://www.w3.org/2000/svg">
+<path transform="translate(30 27) scale(2.25)" fill="#E5C36A" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.64-.11 2.4-.33-2.61-1.16-4.4-3.74-4.4-6.67s1.79-5.51 4.4-6.67C13.64 3.11 12.83 3 12 3z"/>
 </svg>
 </template>
 </head>
 <body>
 <x-dc>
-<helmet><title>Âm Lịch Việt Nam — Lịch âm dương, giờ hoàng đạo, 100% offline</title>
-<meta name="description" content="Âm Lịch Việt Nam: xem lịch âm – dương, giờ hoàng đạo, ngày tốt xấu, đổi ngày dương ↔ âm. Miễn phí, không quảng cáo, chạy hoàn toàn ngoại tuyến — kèm tiện ích màn hình chính và giao diện máy tính bảng.">
-<meta property="og:title" content="Âm Lịch Việt Nam — Ngày lành trong túi bạn">
-<meta property="og:description" content="Lịch âm – dương, giờ hoàng đạo và nhắc ngày rằm — 100% offline, không quảng cáo. Bản Pro thêm sự kiện cá nhân, widget và sao lưu.">
-<meta name="theme-color" content="#B3261E">
-
-<style>html{scroll-behavior:smooth}
-body{margin:0;--bg:#FBF6EE;--bgAlt:#F6EFE3;--ink:#251A12;--mut:#6E5F51;--mut2:#5E4F41;--line:#EADDC9;--chipBg:#F3E7D3;--chipBd:#E4D2B4;--acc:#8C1A12;--pri:#B3261E;--ghost:#D9BC8C;--gold:#B98A2F;--hdrBg:rgba(251,246,238,.88);--btnBg:#251A12;--btnCol:#FFFFFF;--cardBg:#FFFDF8;background:var(--bg);color:var(--ink);font-family:'Be Vietnam Pro',system-ui,sans-serif;-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
-body.dark{--bg:#17120E;--bgAlt:#1E1813;--ink:#F1E8DC;--mut:#B5A695;--mut2:#C9B9A6;--line:#3A2F25;--chipBg:#2A211A;--chipBd:#463828;--acc:#FFB4AB;--pri:#FF5449;--ghost:#57462F;--gold:#F2C879;--hdrBg:rgba(23,18,14,.86);--btnBg:#F1E8DC;--btnCol:#241B14;--cardBg:#221B15}
-a{color:var(--acc)}a:hover{color:var(--pri)}::selection{background:#B3261E;color:#fff}
-.tabbar{display:inline-flex;flex-wrap:wrap;justify-content:center;gap:4px;background:var(--chipBg);border:1px solid var(--chipBd);border-radius:999px;padding:5px}
-.tab{border:0;border-radius:999px;padding:9px 17px;font-family:inherit;font-size:13.5px;font-weight:700;cursor:pointer;white-space:nowrap;background:transparent;color:var(--mut2);transition:background .2s,color .2s}
-.tab:hover{color:var(--acc)}
-.tab[aria-selected="true"]{background:var(--pri);color:#fff}
-.tab[aria-selected="true"]:hover{color:#fff}
-.tab:focus-visible{outline:2px solid var(--pri);outline-offset:2px}</style></helmet>
 <div data-screen-label="Trang chủ">
-<header style="position:sticky;top:0;z-index:50;background:var(--hdrBg);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)">
-  <div style="max-width:1120px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:20px;flex-wrap:wrap">
-    <a href="#" style="display:flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink)">
-      <span style="width:30px;height:30px;border-radius:50%;background:#B3261E;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Material Symbols Outlined';font-size:18px;line-height:1">calendar_month</span>
-      <span style="font-family:Lora,serif;font-weight:700;font-size:20px">Âm Lịch Việt Nam</span>
-    </a>
-    <nav style="display:flex;gap:20px;flex-wrap:wrap;margin-left:auto;align-items:center">
-      <a href="#tinh-nang" style="text-decoration:none;font-size:14px;font-weight:600;color:var(--mut2)" style-hover="color:var(--pri)">Tính năng</a>
-      <a href="#man-hinh" style="text-decoration:none;font-size:14px;font-weight:600;color:var(--mut2)" style-hover="color:var(--pri)">Màn hình</a>
-      <a href="#pro" style="text-decoration:none;font-size:14px;font-weight:600;color:var(--mut2)" style-hover="color:var(--pri)">Pro</a>
-      <a href="#cach-dung" style="text-decoration:none;font-size:14px;font-weight:600;color:var(--mut2)" style-hover="color:var(--pri)">Cách dùng</a>
-      <a href="#faq" style="text-decoration:none;font-size:14px;font-weight:600;color:var(--mut2)" style-hover="color:var(--pri)">Câu hỏi</a>
-      <button aria-label="Đổi giao diện sáng / tối" onClick="{{ toggleTheme }}" style="width:38px;height:38px;border-radius:50%;border:1px solid var(--chipBd);background:var(--chipBg);color:var(--acc);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:transform .2s" style-hover="transform:rotate(20deg)">
-        <span style="font-family:'Material Symbols Outlined';font-size:19px;line-height:1">{{ themeIcon }}</span>
-      </button>
-      <a href="{{ playHref }}" style="text-decoration:none;background:#B3261E;color:#fff;font-size:13.5px;font-weight:700;padding:9px 18px;border-radius:999px;transition:background .2s" style-hover="background:#8C1A12;color:#fff">Tải ứng dụng</a>
-    </nav>
+<a class="skip" href="#noi-dung">Tới nội dung chính</a>
+
+<header class="bar">
+  <div class="bar-in">
+    <div class="bar-row wrap">
+      <a class="brand" href="#dau-trang">
+        <svg viewBox="18 18 72 72" aria-hidden="true"><rect x="18" y="18" width="72" height="72" fill="#9B2226"/><path transform="translate(30 27) scale(2.25)" fill="#E5C36A" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.64-.11 2.4-.33-2.61-1.16-4.4-3.74-4.4-6.67s1.79-5.51 4.4-6.67C13.64 3.11 12.83 3 12 3z"/></svg>
+        <span>Âm Lịch Việt Nam</span>
+      </a>
+      <nav class="links" id="muc-luc" aria-label="Mục lục" data-open="{{ menuOpen }}">
+        <sc-for list="{{ nav }}" as="n"><a href="{{ n.href }}" aria-current="{{ n.here }}" onClick="{{ closeMenu }}">{{ n.name }}</a></sc-for>
+      </nav>
+      <button class="round" type="button" aria-label="Nền tối" aria-pressed="{{ darkPressed }}" onClick="{{ toggleDark }}"><span class="ic" aria-hidden="true">{{ darkIcon }}</span></button>
+      <button class="round burger" type="button" aria-label="Mục lục" aria-controls="muc-luc" aria-expanded="{{ menuOpen }}" onClick="{{ toggleMenu }}"><i></i><i></i></button>
+    </div>
   </div>
 </header>
 
-<section data-screen-label="Hero" style="position:relative;overflow:hidden">
-  <div style="position:absolute;right:-140px;top:40px;width:560px;height:560px;border-radius:50%;background:radial-gradient(circle, rgba(179,38,30,.14) 0%, rgba(179,38,30,.05) 55%, transparent 70%);pointer-events:none"></div>
-  <div style="position:absolute;right:120px;top:70px;width:74px;height:74px;border-radius:50%;background:radial-gradient(circle at 35% 35%, #E8B7A9, #B3261E);opacity:.22;pointer-events:none"></div>
-  <div style="max-width:1120px;margin:0 auto;padding:64px 20px 40px;display:flex;flex-wrap:wrap;gap:48px;align-items:center;position:relative">
-    <div style="flex:1 1 460px;min-width:300px">
-      <div style="display:inline-flex;align-items:center;gap:8px;background:var(--chipBg);border:1px solid var(--chipBd);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--acc);letter-spacing:.3px">
-        <span style="width:7px;height:7px;border-radius:50%;background:var(--pri)"></span>Miễn phí · Không quảng cáo · Không cần mạng
+<main id="noi-dung">
+<section class="hero" id="dau-trang" data-screen-label="Mở đầu">
+  <div class="wrap hero-in">
+    <div class="say">
+      <h1>Một cuốn lịch âm, <br><em>bảy tấm áo.</em></h1>
+      <p class="lead">Xem ngày âm dương, giờ hoàng đạo, ngày giỗ và ngày lễ ngay trên điện thoại. Không quảng cáo, không cần mạng.</p>
+      <div class="get">
+        <sc-if value="{{ released }}"><a class="btn" href="{{ playHref }}"><span class="ic" aria-hidden="true">play_arrow</span>Tải trên Google Play</a></sc-if>
+        <sc-if value="{{ soon }}"><span class="soon"><span class="ic" aria-hidden="true">schedule</span>Sắp có trên Google Play</span></sc-if>
+        <small>Miễn phí, cho Android 8.0 trở lên.</small>
       </div>
-      <h1 style="font-family:Lora,serif;font-weight:700;font-size:clamp(42px,6.5vw,68px);line-height:1.08;margin:20px 0 0;letter-spacing:-.5px;color:var(--ink)">Ngày lành,<br>trọn trong <span style="color:var(--pri)">một chạm</span>.</h1>
-      <p style="font-size:clamp(16px,2.2vw,19px);line-height:1.65;color:var(--mut);margin:20px 0 0;max-width:520px;text-wrap:pretty"><strong style="color:var(--ink)">Âm Lịch Việt Nam</strong>: xem lịch âm – dương, giờ hoàng đạo và ngày tốt xấu ngay trong túi bạn — chuẩn xác theo cách tính truyền thống, hoạt động 100% ngoại tuyến.</p>
-      <div style="display:flex;gap:14px;margin-top:28px;flex-wrap:wrap;align-items:center">
-        <a href="{{ playHref }}" style="display:flex;align-items:center;gap:11px;background:var(--btnBg);color:var(--btnCol);text-decoration:none;padding:11px 22px 11px 16px;border-radius:14px;transition:transform .2s, background .2s, color .2s" style-hover="background:#B3261E;color:#fff;transform:translateY(-2px)">
-          <span style="font-family:'Material Symbols Outlined';font-size:30px;line-height:1;font-variation-settings:'FILL' 1">play_arrow</span>
-          <span><span style="display:block;font-size:10.5px;font-weight:500;opacity:.75;letter-spacing:.6px;text-transform:uppercase">Tải trên</span><span style="display:block;font-size:17px;font-weight:700;margin-top:1px">Google Play</span></span>
-        </a>
-        <a href="#tinh-nang" style="font-size:14.5px;font-weight:700;text-decoration:none;padding:12px 8px">Xem tính năng ↓</a>
-      </div>
-      <div style="display:flex;gap:22px;margin-top:26px;flex-wrap:wrap;align-items:center">
-        <span style="display:flex;align-items:center;gap:6px;font-size:13.5px;font-weight:700"><span style="color:var(--gold);letter-spacing:1px">★★★★★</span> 4,9</span>
-        <span style="font-size:13.5px;color:var(--mut);font-weight:600">12.000+ lượt tải</span>
-        <span style="font-size:11px;color:var(--mut);opacity:.7">(số liệu minh hoạ)</span>
-      </div>
-    </div>
-    <div style="flex:0 1 340px;margin:0 auto" data-reveal="">
-      <img decoding="async" fetchpriority="high" width="800" height="1683" src="assets/lich.webp" alt="Màn hình Lịch của Âm Lịch Việt Nam: lưới tháng âm – dương kiểu Sổ tay và thẻ chi tiết ngày" style="display:block;width:min(320px,82vw);height:auto;margin:0 auto;filter:drop-shadow(0 30px 50px rgba(80,30,10,.35))">
-    </div>
-  </div>
-</section>
-
-<div style="max-width:1120px;margin:0 auto;padding:0 20px"><div style="display:flex;align-items:center;gap:10px;justify-content:center;padding:26px 0">
-  <span style="flex:1;height:1px;background:var(--line)"></span>
-  <span style="width:9px;height:9px;border-radius:50%;background:var(--line)"></span>
-  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(90deg,var(--pri) 50%,var(--line) 50%)"></span>
-  <span style="width:11px;height:11px;border-radius:50%;background:var(--pri)"></span>
-  <span style="width:9px;height:9px;border-radius:50%;background:linear-gradient(270deg,var(--pri) 50%,var(--line) 50%)"></span>
-  <span style="width:9px;height:9px;border-radius:50%;background:var(--line)"></span>
-  <span style="flex:1;height:1px;background:var(--line)"></span>
-</div></div>
-
-<section id="tinh-nang" data-screen-label="Tính năng" style="scroll-margin-top:78px;max-width:1120px;margin:0 auto;padding:40px 20px 30px">
-  <div data-reveal="" style="max-width:620px">
-    <div style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:3px;background:var(--pri);border-radius:2px"></span><span style="font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc)">Tính năng</span></div>
-    <h2 style="font-family:Lora,serif;font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.15;margin:14px 0 0;color:var(--ink)">Mọi việc xem ngày,<br>một ứng dụng lo đủ</h2>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:36px">
-    <sc-for list="{{ features }}" as="f" hint-placeholder-count="6">
-      <div data-reveal="" style="background:var(--cardBg);border:1px solid var(--line);border-radius:20px;padding:26px 24px;transition:transform .25s, box-shadow .25s" style-hover="transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(80,30,10,.3)">
-        <span style="width:46px;height:46px;border-radius:14px;background:rgba(179,38,30,.1);color:var(--pri);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Outlined';font-size:24px;line-height:1">{{ f.i }}</span>
-        <h3 style="font-size:18px;font-weight:800;margin:16px 0 0;color:var(--ink)">{{ f.t }}</h3>
-        <p style="font-size:14.5px;line-height:1.6;color:var(--mut);margin:8px 0 0;text-wrap:pretty">{{ f.d }}</p>
-      </div>
-    </sc-for>
-  </div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:22px" data-reveal="">
-    <span style="display:inline-flex;align-items:center;gap:7px;background:var(--chipBg);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--mut2)"><span style="font-family:'Material Symbols Outlined';font-size:16px;line-height:1;color:var(--acc)">dark_mode</span>Chế độ tối</span>
-    <span style="display:inline-flex;align-items:center;gap:7px;background:var(--chipBg);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--mut2)"><span style="font-family:'Material Symbols Outlined';font-size:16px;line-height:1;color:var(--acc)">grid_view</span>5 kiểu lưới lịch</span>
-    <span style="display:inline-flex;align-items:center;gap:7px;background:var(--chipBg);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--mut2)"><span style="font-family:'Material Symbols Outlined';font-size:16px;line-height:1;color:var(--acc)">notifications</span>Nhắc mùng 1 &amp; rằm</span>
-    <span style="display:inline-flex;align-items:center;gap:7px;background:var(--chipBg);border-radius:999px;padding:8px 15px;font-size:13px;font-weight:700;color:var(--mut2)"><span style="font-family:'Material Symbols Outlined';font-size:16px;line-height:1;color:var(--acc)">tablet</span>Xoay ngang &amp; máy tính bảng</span>
-  </div>
-</section>
-
-<section id="man-hinh" data-screen-label="Màn hình" style="scroll-margin-top:78px;background:var(--bgAlt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:40px">
-  <div style="max-width:1120px;margin:0 auto;padding:56px 20px 60px">
-    <div data-reveal="" style="max-width:620px">
-      <div style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:3px;background:var(--pri);border-radius:2px"></span><span style="font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc)">Màn hình</span></div>
-      <h2 style="font-family:Lora,serif;font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.15;margin:14px 0 0;color:var(--ink)">Nhìn qua là hiểu</h2>
-      <p style="font-size:16px;color:var(--mut);line-height:1.6;margin:12px 0 0">Ảnh chụp thực tế từ ứng dụng — cuộn xuống để xem từng màn hình. Các ảnh dùng tông <strong style="color:var(--ink)">Lục Bảo</strong>, một trong 18 chủ đề màu của bản Pro.</p>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:clamp(48px,7vw,84px);margin-top:48px">
-      <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:36px 64px;align-items:center;justify-content:center">
-        <div style="position:relative;flex:0 1 280px;min-width:250px">
-          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(46,125,50,.1) 0%, transparent 68%);pointer-events:none"></div>
-          <img loading="lazy" decoding="async" width="800" height="1683" src="assets/gio.webp" alt="Màn hình Giờ: vòng tròn 12 giờ Can Chi với giờ hoàng đạo tô xanh và danh sách giờ trong ngày" style="position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(80,30,10,.32));transition:transform .3s" style-hover="transform:translateY(-6px) rotate(-1deg)">
-        </div>
-        <div style="flex:1 1 340px;max-width:440px">
-          <span style="font-family:Lora,serif;display:block;font-size:clamp(38px,4.5vw,52px);font-weight:700;color:var(--ghost);line-height:1;margin-bottom:10px">01</span>
-          <div style="display:flex;align-items:center;gap:9px"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1;color:var(--pri)">schedule</span><span style="font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc)">Giờ hoàng đạo</span></div>
-          <h3 style="font-family:Lora,serif;font-size:clamp(22px,3vw,28px);font-weight:700;margin:10px 0 0;line-height:1.25;color:var(--ink)">Nhìn một vòng, biết ngay giờ tốt</h3>
-          <p style="font-size:15px;line-height:1.65;color:var(--mut);margin:10px 0 0;text-wrap:pretty">Mặt đồng hồ 12 giờ Can Chi tô sẵn màu: xanh là hoàng đạo, xám là hắc đạo, kim chỉ đúng giờ hiện tại. Lùi tới từng ngày để chọn giờ đẹp trước cho việc quan trọng — không cần tra sách.</p>
-        </div>
-      </div>
-      <div data-reveal="" style="display:flex;flex-wrap:wrap-reverse;gap:36px 64px;align-items:center;justify-content:center">
-        <div style="flex:1 1 340px;max-width:440px">
-          <span style="font-family:Lora,serif;display:block;font-size:clamp(38px,4.5vw,52px);font-weight:700;color:var(--ghost);line-height:1;margin-bottom:10px">02</span>
-          <div style="display:flex;align-items:center;gap:9px"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1;color:var(--pri)">swap_vert</span><span style="font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc)">Đổi ngày</span></div>
-          <h3 style="font-family:Lora,serif;font-size:clamp(22px,3vw,28px);font-weight:700;margin:10px 0 0;line-height:1.25;color:var(--ink)">Dương ↔ âm trong một cái chạm</h3>
-          <p style="font-size:15px;line-height:1.65;color:var(--mut);margin:10px 0 0;text-wrap:pretty">Lăn bánh xe chọn ngày, kết quả hiện tức thì kèm Can Chi ngày – tháng – năm và ngày hoàng đạo. Tra ngày giỗ, ngày cưới từ 1900 đến 2100, rồi nhảy thẳng sang lịch hoặc xem giờ tốt của ngày đó.</p>
-        </div>
-        <div style="position:relative;flex:0 1 280px;min-width:250px">
-          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(179,38,30,.12) 0%, transparent 68%);pointer-events:none"></div>
-          <img loading="lazy" decoding="async" width="800" height="1683" src="assets/doi-ngay.webp" alt="Màn hình Đổi ngày: bánh xe chọn ngày và kết quả chuyển đổi dương lịch sang âm lịch" style="position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(80,30,10,.32));transition:transform .3s" style-hover="transform:translateY(-6px) rotate(1deg)">
-        </div>
-      </div>
-      <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:36px 64px;align-items:center;justify-content:center">
-        <div style="position:relative;flex:0 1 280px;min-width:250px">
-          <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:120%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle, rgba(46,125,50,.1) 0%, transparent 68%);pointer-events:none"></div>
-          <img loading="lazy" decoding="async" width="800" height="1683" src="assets/su-kien.webp" alt="Màn hình Sự kiện: danh sách ngày lễ âm và dương lịch với đếm ngược" style="position:relative;display:block;width:100%;height:auto;filter:drop-shadow(0 24px 40px rgba(80,30,10,.32));transition:transform .3s" style-hover="transform:translateY(-6px) rotate(-1deg)">
-        </div>
-        <div style="flex:1 1 340px;max-width:440px">
-          <span style="font-family:Lora,serif;display:block;font-size:clamp(38px,4.5vw,52px);font-weight:700;color:var(--ghost);line-height:1;margin-bottom:10px">03</span>
-          <div style="display:flex;align-items:center;gap:9px"><span style="font-family:'Material Symbols Outlined';font-size:18px;line-height:1;color:var(--pri)">celebration</span><span style="font-size:11.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--acc)">Sự kiện &amp; ngày lễ</span></div>
-          <h3 style="font-family:Lora,serif;font-size:clamp(22px,3vw,28px);font-weight:700;margin:10px 0 0;line-height:1.25;color:var(--ink)">Lễ nào cũng đếm ngược sẵn</h3>
-          <p style="font-size:15px;line-height:1.65;color:var(--mut);margin:10px 0 0;text-wrap:pretty">Tết, Rằm tháng Giêng, Giỗ Tổ, Vu Lan, Trung Thu… xếp theo dòng thời gian cả năm với số ngày còn lại. Thêm sự kiện của riêng bạn để giỗ chạp, sinh nhật âm lịch nằm chung một danh sách.</p>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="xoay-ngang" data-screen-label="Xoay ngang" style="scroll-margin-top:78px;max-width:1120px;margin:0 auto;padding:64px 20px 10px">
-  <div data-reveal="" style="max-width:660px">
-    <div style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:3px;background:var(--pri);border-radius:2px"></span><span style="font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc)">Xoay ngang &amp; máy tính bảng</span></div>
-    <h2 style="font-family:Lora,serif;font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.15;margin:14px 0 0;color:var(--ink)">Màn hình rộng thì<br>bày ra cho đủ</h2>
-    <p style="font-size:16px;color:var(--mut);line-height:1.6;margin:12px 0 0;text-wrap:pretty">Xoay ngang điện thoại hay mở trên máy tính bảng, thanh điều hướng chuyển sang cạnh trái và nội dung tách làm hai cột — lịch bên này, chi tiết ngày và giờ tốt bên kia. Không còn phải cuộn lên cuộn xuống.</p>
-  </div>
-  <div data-reveal="" style="margin-top:34px;display:flex;justify-content:center">
-    <div class="tabbar" role="tablist">
-      <sc-for list="{{ landTabs }}" as="t" hint-placeholder-count="5">
-        <button class="tab" type="button" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.select }}">{{ t.label }}</button>
-      </sc-for>
-    </div>
-  </div>
-  <figure data-reveal="" style="margin:26px 0 0">
-    <div style="position:relative;background:var(--cardBg);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2.6vw,28px);overflow:hidden">
-      <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:80%;height:150%;border-radius:50%;background:radial-gradient(ellipse, rgba(179,38,30,.10) 0%, transparent 70%);pointer-events:none"></div>
-      <img decoding="async" width="1200" height="570" src="assets/{{ landShotSrc }}" alt="{{ landShotAlt }}" style="position:relative;display:block;width:100%;height:auto;border-radius:12px;filter:drop-shadow(0 22px 38px rgba(80,30,10,.26))">
-    </div>
-    <figcaption style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:14.5px;font-weight:600;color:var(--mut2);text-align:center;text-wrap:pretty"><span style="font-family:'Material Symbols Outlined';font-size:17px;line-height:1;color:var(--acc)">{{ landShotIcon }}</span>{{ landShotCaption }}</figcaption>
-  </figure>
-</section>
-
-<section id="pro" data-screen-label="Lịch Việt Pro" style="scroll-margin-top:78px;background:var(--bgAlt);border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-top:56px">
-  <div style="max-width:1120px;margin:0 auto;padding:60px 20px 64px">
-    <div data-reveal="" style="max-width:660px">
-      <div style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:3px;background:var(--pri);border-radius:2px"></span><span style="font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc)">Lịch Việt Pro</span></div>
-      <h2 style="font-family:Lora,serif;font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.15;margin:14px 0 0;color:var(--ink)">Cần thêm thì mở khoá,<br>một lần là xong</h2>
-      <p style="font-size:16px;color:var(--mut);line-height:1.6;margin:12px 0 0;text-wrap:pretty">Xem lịch âm – dương, giờ hoàng đạo, đổi ngày, ngày lễ và nhắc mùng 1 – ngày rằm <strong style="color:var(--ink)">luôn miễn phí</strong>, không quảng cáo. Pro dành cho ai muốn ứng dụng ghi nhớ việc riêng của mình.</p>
     </div>
 
-    <div style="display:flex;flex-wrap:wrap;gap:22px;margin-top:36px;align-items:stretch">
-      <div data-reveal="" style="flex:1 1 280px;max-width:340px;position:relative;overflow:hidden;background:linear-gradient(160deg,#B3261E,#8C1A12);border:1px solid #7A150E;border-radius:22px;padding:30px 28px;color:#fff;display:flex;flex-direction:column">
-        <div style="position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.08)"></div>
-        <div style="position:relative">
-          <span style="display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.3);border-radius:999px;padding:5px 12px;font-size:10.5px;font-weight:800;letter-spacing:1.4px">TRẢ MỘT LẦN</span>
-          <div style="display:flex;align-items:baseline;gap:9px;margin-top:18px">
-            <span style="font-family:Lora,serif;font-size:clamp(34px,5vw,44px);font-weight:700;line-height:1">130.000₫</span>
+    <fieldset class="pick" id="chu-de" data-nav="chu-de" onPointerEnter="{{ fetchSkins }}">
+      <legend>Chọn chủ đề</legend>
+      <p>Điện thoại và cả trang này sẽ đổi theo.</p>
+      <div class="tiles">
+        <sc-for list="{{ skins }}" as="s"><label class="tile">
+          <input type="radio" name="chu-de" value="{{ s.id }}" checked="{{ s.on }}" onChange="{{ s.pick }}">
+          <span class="mini" data-skin="{{ s.id }}" aria-hidden="true"><i>18</i><i class="t">19</i><i>20</i><i class="x">21</i><i>25</i><i>26</i><i class="e">27</i><i class="x">28</i></span>
+          <b>{{ s.name }}</b>
+        </label></sc-for>
+        <button class="tile night" type="button" role="switch" aria-checked="{{ darkPressed }}" onClick="{{ toggleDark }}">
+          <span class="mini" aria-hidden="true"><span class="ic">dark_mode</span></span>
+          <b>Nền tối</b>
+        </button>
+      </div>
+    </fieldset>
+
+    <figure class="hand" onPointerEnter="{{ fetchTabs }}">
+      <div class="phone">
+        <div class="screen">
+          <img src="assets/shots/{{ look }}/man-{{ tab }}.webp" width="680" height="1526" alt="{{ tabAlt }}" loading="lazy" decoding="sync">
+          <div class="keys" role="group" aria-label="Thanh dưới của ứng dụng">
+            <sc-for list="{{ tabs }}" as="t"><button type="button" aria-label="{{ t.name }}" aria-pressed="{{ t.on }}" onClick="{{ t.open }}"></button></sc-for>
           </div>
-          <div style="font-size:15px;font-weight:700;opacity:.92;margin-top:4px">Vĩnh viễn</div>
-          <p style="font-size:13px;line-height:1.6;opacity:.85;margin:16px 0 0">Thanh toán một lần qua Google Play, không tự động gia hạn. Mua rồi thì cài lại máy mới vẫn còn.</p>
         </div>
-        <a href="{{ playHref }}" style="display:inline-flex;align-items:center;justify-content:center;gap:9px;background:#fff;color:#8C1A12;text-decoration:none;padding:12px 20px;border-radius:13px;margin-top:auto;font-size:14.5px;font-weight:800;position:relative;transition:transform .2s" style-hover="transform:translateY(-2px);color:#8C1A12">
-          <span style="font-family:'Material Symbols Outlined';font-size:19px;line-height:1">lock_open</span>Mở khoá trong ứng dụng
-        </a>
       </div>
-      <div style="flex:2 1 420px;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
-        <sc-for list="{{ proBenefits }}" as="b" hint-placeholder-count="6">
-          <div data-reveal="" style="background:var(--cardBg);border:1px solid var(--line);border-radius:18px;padding:20px 18px;transition:transform .25s, box-shadow .25s" style-hover="transform:translateY(-4px);box-shadow:0 18px 36px -18px rgba(80,30,10,.3)">
-            <span style="width:38px;height:38px;border-radius:12px;background:rgba(179,38,30,.1);color:var(--pri);display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Outlined';font-size:20px;line-height:1">{{ b.i }}</span>
-            <h3 style="font-size:15.5px;font-weight:800;margin:13px 0 0;color:var(--ink)">{{ b.t }}</h3>
-            <p style="font-size:13.5px;line-height:1.55;color:var(--mut);margin:6px 0 0;text-wrap:pretty">{{ b.d }}</p>
-          </div>
-        </sc-for>
-      </div>
-    </div>
-
-  <div data-reveal="" style="margin-top:34px;display:flex;justify-content:center">
-    <div class="tabbar" role="tablist">
-      <sc-for list="{{ proTabs }}" as="t" hint-placeholder-count="5">
-        <button class="tab" type="button" role="tab" aria-selected="{{ t.selected }}" onClick="{{ t.select }}">{{ t.label }}</button>
-      </sc-for>
-    </div>
-  </div>
-    <figure data-reveal="" style="margin:26px 0 0">
-      <div style="position:relative;background:var(--cardBg);border:1px solid var(--line);border-radius:24px;padding:clamp(14px,2.6vw,28px);overflow:hidden;max-width:540px;margin:0 auto">
-        <div style="position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:80%;height:150%;border-radius:50%;background:radial-gradient(ellipse, rgba(179,38,30,.10) 0%, transparent 70%);pointer-events:none"></div>
-        <img decoding="async" width="800" height="1683" src="assets/{{ proShotSrc }}" alt="{{ proShotAlt }}" style="position:relative;display:block;margin:0 auto;width:auto;max-width:100%;max-height:clamp(400px,56vh,580px);height:auto;filter:drop-shadow(0 22px 38px rgba(80,30,10,.26))">
-      </div>
-    <figcaption style="display:flex;align-items:center;justify-content:center;gap:8px;margin-top:16px;font-size:14.5px;font-weight:600;color:var(--mut2);text-align:center;text-wrap:pretty"><span style="font-family:'Material Symbols Outlined';font-size:17px;line-height:1;color:var(--acc)">{{ proShotIcon }}</span>{{ proShotCaption }}</figcaption>
+      <figcaption>{{ tabNote }}</figcaption>
     </figure>
   </div>
 </section>
 
-<section id="cach-dung" data-screen-label="Cách dùng" style="scroll-margin-top:78px;max-width:1120px;margin:0 auto;padding:64px 20px 20px">
-  <div data-reveal="" style="max-width:620px">
-    <div style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:3px;background:var(--pri);border-radius:2px"></span><span style="font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc)">Cách dùng</span></div>
-    <h2 style="font-family:Lora,serif;font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.15;margin:14px 0 0;color:var(--ink)">Ba bước là xong</h2>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:34px">
-    <sc-for list="{{ steps }}" as="s" hint-placeholder-count="3">
-      <div data-reveal="" style="position:relative;background:var(--cardBg);border:1px solid var(--line);border-radius:20px;padding:28px 24px 24px">
-        <span style="font-family:Lora,serif;font-size:44px;font-weight:700;color:var(--ghost);line-height:1;position:absolute;top:18px;right:22px">{{ s.n }}</span>
-        <span style="width:44px;height:44px;border-radius:50%;background:#B3261E;color:#FFFFFF;display:flex;align-items:center;justify-content:center;font-family:'Material Symbols Outlined';font-size:22px;line-height:1">{{ s.i }}</span>
-        <h3 style="font-size:17.5px;font-weight:800;margin:16px 0 0;color:var(--ink)">{{ s.t }}</h3>
-        <p style="font-size:14.5px;line-height:1.6;color:var(--mut);margin:7px 0 0;text-wrap:pretty">{{ s.d }}</p>
-      </div>
-    </sc-for>
+<section id="tinh-nang" data-nav="tinh-nang" data-screen-label="Tính năng" aria-labelledby="h-tinh-nang">
+  <div class="wrap">
+    <h2 id="h-tinh-nang">Hỏi gì, lịch trả lời nấy.</h2>
+    <div class="quilt">
+      <article class="patch sf two">
+        <h3>Hôm nay mấy âm?</h3>
+        <p>Mỗi ô có cả ngày dương lẫn ngày âm, ngày đặc biệt có dấu riêng. Chạm vào một ngày để xem Can Chi và giờ tốt.</p>
+        <ul class="marks" aria-label="Các dấu trên lịch">
+          <li><i class="line" style="--k:var(--good)"></i>Hoàng đạo</li>
+          <li><i style="--k:var(--ram)"></i>Rằm</li>
+          <li><i style="--k:var(--le)"></i>Ngày lễ</li>
+          <li><i style="--k:var(--one)"></i>Mùng 1</li>
+          <li><i style="--k:var(--own)"></i>Sự kiện của bạn</li>
+        </ul>
+        <div class="shot"><img src="assets/shots/{{ look }}/tuan.webp" width="1080" height="600" loading="lazy" decoding="async" alt="Bốn tuần của tháng 1/2027. Mỗi ô ghi ngày dương ở trên, ngày âm ở dưới: hôm nay 19 là 12 âm, ngày 8 là mùng 1 tháng Chạp, ngày 22 là rằm, ngày 23 và 27 có sự kiện."></div>
+      </article>
+
+      <article class="patch sf moss">
+        <h3>Giờ này có tốt không?</h3>
+        <p>Đang giờ tốt hay xấu, bao lâu nữa tới giờ hoàng đạo kế tiếp, và đủ 12 giờ Can Chi của bất kỳ ngày nào.</p>
+        <div class="shot"><img src="assets/shots/{{ look }}/gio-tot.webp" width="800" height="956" loading="lazy" decoding="async" alt="Màn Giờ: giờ tốt tiếp theo là 15:00 đến 17:00, còn 5 giờ 40 phút. Bên dưới là dải 12 giờ từ Tý đến Hợi và danh sách giờ còn lại trong ngày."></div>
+      </article>
+
+      <article class="patch sf denim">
+        <h3>Giỗ ông năm nay vào ngày dương nào?</h3>
+        <p>Đổi ngày hai chiều, tính cả tháng nhuận, từ năm 1900 đến 2100. Đổi xong mở luôn ngày đó trên lịch.</p>
+        <div class="shot"><img src="assets/shots/{{ look }}/doi-ngay.webp" width="800" height="956" loading="lazy" decoding="async" alt="Màn Đổi ngày, chiều âm sang dương: 16 tháng 12 năm 2026 âm lịch là thứ Bảy, 23/01/2027, ngày hoàng đạo Kim Quỹ."></div>
+      </article>
+
+      <article class="patch sf gold">
+        <h3>Sắp tới còn ngày nào đẹp?</h3>
+        <p>Liệt kê ngày hoàng đạo trong 30, 60 hoặc 90 ngày tới. Cần ngày nghỉ thì lọc riêng thứ Bảy và Chủ Nhật.</p>
+        <div class="shot"><img src="assets/shots/{{ look }}/tim-ngay.webp" width="800" height="956" loading="lazy" decoding="async" alt="Danh sách 16 ngày hoàng đạo trong 30 ngày tới, mỗi ngày kèm ngày âm và vị thần trực: Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang."></div>
+      </article>
+
+      <article class="patch sf">
+        <h3>Thanh Long là ai mà ngày lại tốt?</h3>
+        <p>Mười hai vị thần trực ngày đều có trang riêng: tên Hán, nguồn gốc, vì sao lành hay dữ, sách xưa nào chép.</p>
+        <div class="shot"><img src="assets/shots/{{ look }}/vi-than.webp" width="800" height="956" loading="lazy" decoding="async" alt="Trang giải thích thần Thanh Long: vị thứ 1 trong 12, là gì, nguồn gốc và vì sao là thần lành."></div>
+      </article>
+
+      <article class="patch sf rose send">
+        <h3>Gửi ngày này cho cả nhà được không?</h3>
+        <p>Được. Ứng dụng làm sẵn một tờ lịch có ngày âm, Can Chi và giờ tốt để gửi qua Zalo hay tin nhắn. Sự kiện riêng của bạn không bao giờ nằm trong ảnh.</p>
+        <div class="shot"><img src="assets/shots/{{ look }}/the-ngay.webp" width="720" height="965" loading="lazy" decoding="async" alt="Ảnh chia sẻ ngày thứ Ba, 19/01/2027: ngày 12 tháng 12 âm lịch, ngày Mậu Tuất, hoàng đạo Thanh Long, kèm sáu giờ tốt."></div>
+      </article>
+
+      <article class="patch sf two">
+        <h3>Còn bao lâu nữa đến Tết?</h3>
+        <p>Việc gần nhất đứng đầu, việc nào cũng đếm ngược. Bật nhắc lúc 7 giờ sáng cho ngày lễ, mùng 1 và rằm, không mất tiền.</p>
+        <p>Mười lăm ngày lễ, từ Rằm tháng Giêng, Giỗ Tổ Hùng Vương, Vu Lan tới Trung Thu và Tết Ông Công Ông Táo, đều có phần Ý nghĩa và Phong tục.</p>
+        <div class="shot pair">
+          <img src="assets/shots/{{ look }}/sap-toi.webp" width="800" height="956" loading="lazy" decoding="async" alt="Màn Sự kiện: giỗ ông nội còn 4 ngày, sinh nhật mẹ còn 8 ngày, Tết Ông Công Ông Táo còn 11 ngày, Tết Nguyên Đán còn 18 ngày.">
+          <img src="assets/shots/{{ look }}/ngay-le.webp" width="800" height="956" loading="lazy" decoding="async" alt="Trang Tết Nguyên Đán: còn 18 ngày, thứ Bảy 06/02/2027, phần Ý nghĩa và phần Phong tục như cúng giao thừa, xông đất, chúc Tết.">
+        </div>
+      </article>
+    </div>
   </div>
 </section>
 
-<section id="danh-gia" data-screen-label="Đánh giá" style="scroll-margin-top:78px;max-width:1120px;margin:0 auto;padding:64px 20px 20px">
-  <div data-reveal="" style="display:flex;flex-wrap:wrap;gap:20px;align-items:end;justify-content:space-between">
-    <div>
-      <div style="display:flex;align-items:center;gap:10px"><span style="width:26px;height:3px;background:var(--pri);border-radius:2px"></span><span style="font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc)">Người dùng nói gì</span></div>
-      <h2 style="font-family:Lora,serif;font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.15;margin:14px 0 0;color:var(--ink)">Được tin dùng mỗi ngày</h2>
-    </div>
-    <div style="display:flex;align-items:center;gap:12px;background:linear-gradient(160deg,#B3261E,#8C1A12);border:1px solid #7A150E;border-radius:16px;padding:14px 20px;color:#FFFFFF">
-      <span style="font-family:Lora,serif;font-size:34px;font-weight:700;line-height:1">4,9</span>
-      <div><div style="color:#F2C879;letter-spacing:2px;font-size:14px">★★★★★</div><div style="font-size:12px;color:rgba(255,255,255,.85);font-weight:600;margin-top:2px">2.300+ đánh giá <span style="color:rgba(255,255,255,.6)">(minh hoạ)</span></div></div>
-    </div>
-  </div>
-  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-top:32px">
-    <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3">
-      <figure data-reveal="" style="margin:0;background:var(--cardBg);border:1px solid var(--line);border-radius:20px;padding:26px 24px;display:flex;flex-direction:column;gap:16px">
-        <div style="color:var(--gold);letter-spacing:2px;font-size:13px">★★★★★</div>
-        <blockquote style="margin:0;font-family:Lora,serif;font-size:16.5px;line-height:1.6;font-style:italic;color:var(--ink);text-wrap:pretty">“{{ q.t }}”</blockquote>
-        <figcaption style="display:flex;align-items:center;gap:11px;margin-top:auto">
-          <span style="width:38px;height:38px;border-radius:50%;background:rgba(179,38,30,.12);color:var(--pri);display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:800">{{ q.a }}</span>
-          <span style="font-size:13px;font-weight:700;color:var(--mut2)">{{ q.n }}</span>
-        </figcaption>
+<section id="tien-ich" data-nav="tien-ich" data-screen-label="Tiện ích" aria-labelledby="h-tien-ich">
+  <div class="wrap">
+    <h2 id="h-tien-ich">Liếc một cái là biết ngày.</h2>
+    <p class="lead">Mười tiện ích cho màn hình chính, tự đổi theo ngày và giờ. Chúng mặc màu của chủ đề bạn chọn, hoặc nền kính để thấy hình nền phía sau. Có trong bản Pro.</p>
+    <div class="homes" role="group" aria-label="Ba màn hình chính có tiện ích" tabindex="0">
+      <figure>
+        <div class="home-in"><img src="assets/shots/{{ look }}/widget-1.webp" width="840" height="1425" loading="lazy" decoding="async" alt="Màn hình chính với tiện ích Tháng này là lịch tháng 1/2027 và tiện ích Sự kiện sắp tới."></div>
+        <figcaption>Tháng này, Sự kiện sắp tới</figcaption>
       </figure>
-    </sc-for>
-  </div>
-</section>
-
-<section id="faq" data-screen-label="FAQ" style="scroll-margin-top:78px;max-width:820px;margin:0 auto;padding:64px 20px 30px">
-  <div data-reveal="" style="text-align:center">
-    <div style="display:flex;align-items:center;gap:10px;justify-content:center"><span style="width:26px;height:3px;background:var(--pri);border-radius:2px"></span><span style="font-size:12px;font-weight:800;letter-spacing:1.8px;text-transform:uppercase;color:var(--acc)">Câu hỏi thường gặp</span><span style="width:26px;height:3px;background:var(--pri);border-radius:2px"></span></div>
-    <h2 style="font-family:Lora,serif;font-size:clamp(30px,4.5vw,42px);font-weight:700;line-height:1.15;margin:14px 0 0;color:var(--ink)">Bạn hỏi, chúng tôi đáp</h2>
-  </div>
-  <div style="display:flex;flex-direction:column;gap:12px;margin-top:32px" data-reveal="">
-    <sc-for list="{{ faqs }}" as="f" hint-placeholder-count="8">
-      <details style="background:var(--cardBg);border:1px solid var(--line);border-radius:16px;padding:0 22px">
-        <summary style="display:flex;align-items:center;gap:12px;cursor:pointer;list-style:none;padding:18px 0;font-size:15.5px;font-weight:700;color:var(--ink)">{{ f.q }}<span style="margin-left:auto;font-family:'Material Symbols Outlined';font-size:22px;line-height:1;color:var(--acc);flex-shrink:0">expand_more</span></summary>
-        <p style="margin:0;padding:0 0 20px;font-size:14.5px;line-height:1.65;color:var(--mut);text-wrap:pretty">{{ f.a }}</p>
-      </details>
-    </sc-for>
-  </div>
-</section>
-
-<section data-screen-label="CTA cuối" style="max-width:1120px;margin:0 auto;padding:50px 20px 70px">
-  <div data-reveal="" style="position:relative;overflow:hidden;background:linear-gradient(135deg,#8C1A12,#B3261E);border-radius:28px;padding:clamp(36px,6vw,64px);color:#fff">
-    <div style="position:absolute;right:-90px;top:-90px;width:300px;height:300px;border-radius:50%;background:rgba(255,255,255,.07)"></div>
-    <div style="position:absolute;right:60px;bottom:-120px;width:240px;height:240px;border-radius:50%;background:rgba(0,0,0,.12)"></div>
-    <div style="display:flex;flex-wrap:wrap;gap:36px;align-items:center;position:relative">
-      <div style="flex:1 1 380px">
-        <h2 style="font-family:Lora,serif;font-size:clamp(28px,4.5vw,44px);font-weight:700;line-height:1.15;margin:0">Ngày lành đã sẵn<br>trong túi bạn.</h2>
-        <p style="font-size:16px;line-height:1.6;opacity:.9;margin:14px 0 0;max-width:460px">Tải Âm Lịch Việt Nam miễn phí — không quảng cáo, không cần mạng, không cần tài khoản. Nâng cấp Pro chỉ khi bạn thấy cần.</p>
-        <a href="{{ playHref }}" style="display:inline-flex;align-items:center;gap:11px;background:#fff;color:#8C1A12;text-decoration:none;padding:11px 22px 11px 16px;border-radius:14px;margin-top:24px;transition:transform .2s" style-hover="transform:translateY(-2px);color:#8C1A12">
-          <span style="font-family:'Material Symbols Outlined';font-size:30px;line-height:1;font-variation-settings:'FILL' 1">play_arrow</span>
-          <span><span style="display:block;font-size:10.5px;font-weight:600;opacity:.7;letter-spacing:.6px;text-transform:uppercase">Tải trên</span><span style="display:block;font-size:17px;font-weight:800;margin-top:1px">Google Play</span></span>
-        </a>
-      </div>
-      <sc-if value="{{ showQr }}" hint-placeholder-val="{{ true }}">
-        <div style="flex:0 0 auto;margin:0 auto;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.3);border-radius:20px;padding:18px;text-align:center">
-          <div style="width:128px;height:128px;border-radius:12px;background:repeating-linear-gradient(45deg,#fff,#fff 6px,#F0E4E2 6px,#F0E4E2 12px);display:flex;align-items:center;justify-content:center">
-            <span style="font-family:ui-monospace,monospace;font-size:10px;color:#8C1A12;background:#fff;padding:5px 7px;border-radius:6px;line-height:1.4">mã QR<br>→ Google Play</span>
-          </div>
-          <div style="font-size:12px;font-weight:700;margin-top:10px;opacity:.9">Quét để tải nhanh</div>
-        </div>
-      </sc-if>
+      <figure>
+        <div class="home-in"><img src="assets/shots/{{ look }}/widget-2.webp" width="840" height="1425" loading="lazy" decoding="async" alt="Màn hình chính với tiện ích Giờ tốt, tiện ích Ngày tốt sắp tới và tiện ích Trăng rằm và mùng 1."></div>
+        <figcaption>Giờ tốt, Ngày tốt sắp tới, Trăng rằm và mùng 1</figcaption>
+      </figure>
+      <figure>
+        <div class="home-in"><img src="assets/shots/{{ look }}/widget-3.webp" width="840" height="1425" loading="lazy" decoding="async" alt="Màn hình chính với năm tiện ích: Tờ lịch, Đếm ngược Tết, Đếm ngược sự kiện, 7 ngày tới và Lịch Việt."></div>
+        <figcaption>Tờ lịch, Đếm ngược Tết, Đếm ngược sự kiện, 7&nbsp;ngày&nbsp;tới, Lịch&nbsp;Việt</figcaption>
+      </figure>
     </div>
   </div>
 </section>
 
-<footer data-screen-label="Footer" style="background:#241B14;color:#D8CBBB">
-  <div style="max-width:1120px;margin:0 auto;padding:44px 20px 30px">
-    <div style="display:flex;flex-wrap:wrap;gap:32px;justify-content:space-between">
-      <div style="max-width:300px">
-        <div style="display:flex;align-items:center;gap:9px">
-          <span style="width:28px;height:28px;border-radius:50%;background:#B3261E;display:flex;align-items:center;justify-content:center;color:#fff;font-family:'Material Symbols Outlined';font-size:16px;line-height:1">calendar_month</span>
-          <span style="font-family:Lora,serif;font-weight:700;font-size:19px;color:#F5EDE2">Âm Lịch Việt Nam</span>
-        </div>
-        <p style="font-size:13px;line-height:1.6;opacity:.75;margin:12px 0 0">Lịch âm – dương cho người Việt. Chuẩn xác, ngoại tuyến, không quảng cáo.</p>
+<section data-screen-label="Xoay ngang" aria-labelledby="h-xoay-ngang">
+  <div class="wrap land">
+    <div>
+      <h2 id="h-xoay-ngang">Xoay ngang thì lịch mở rộng.</h2>
+      <p class="lead">Lưới tháng và chi tiết ngày nằm cạnh nhau. Trên máy tính bảng cũng vậy.</p>
+      <dl class="small-things">
+        <div><dt>Chữ lớn</dt><dd>Phóng to chữ và ô lịch cho ông bà dễ đọc.</dd></div>
+        <div><dt>Nền tối</dt><dd>Mỗi chủ đề có một bản riêng cho ban đêm.</dd></div>
+        <div><dt>Đầu tuần</dt><dd>Bắt đầu từ Thứ Hai hay Chủ Nhật, tuỳ nhà quen lịch nào.</dd></div>
+      </dl>
+    </div>
+    <div class="phone flat"><div class="screen"><img src="assets/shots/{{ look }}/ngang.webp" width="1400" height="624" loading="lazy" decoding="async" alt="Ứng dụng khi xoay ngang: thanh điều hướng bên trái, lưới tháng ở giữa, thẻ ngày 12 tháng 12 âm lịch cùng giờ tốt ở bên phải."></div></div>
+  </div>
+</section>
+
+<section id="pro" data-nav="pro" data-screen-label="Pro" aria-labelledby="h-pro">
+  <div class="wrap">
+    <h2 id="h-pro">Dùng hằng ngày thì miễn phí. <br>Cần thêm thì trả một lần.</h2>
+    <div class="plans">
+      <div class="plan sf">
+        <h3>Miễn phí</h3>
+        <p class="terms">Không quảng cáo, không hết hạn.</p>
+        <ul class="ticks">
+          <li>Lịch tháng âm dương, Can Chi</li>
+          <li>Ngày và giờ hoàng đạo, tìm ngày đẹp</li>
+          <li>Đổi ngày hai chiều, 1900 đến 2100</li>
+          <li>15 ngày lễ, ý nghĩa và phong tục</li>
+          <li>Nhắc ngày lễ, mùng 1 và rằm lúc 7 giờ sáng</li>
+          <li>Trang giải thích thuật ngữ và mười hai vị thần</li>
+          <li>Cả bảy chủ đề, nền sáng và nền tối</li>
+          <li>Chia sẻ ngày, chữ lớn, xoay ngang</li>
+        </ul>
       </div>
-      <div style="display:flex;gap:56px;flex-wrap:wrap">
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#A6947F">Pháp lý</span>
-          <a href="privacy.html" style="font-size:13.5px;color:#D8CBBB;text-decoration:none" style-hover="color:#FF9C8F">Chính sách quyền riêng tư</a>
-          <a href="terms.html" style="font-size:13.5px;color:#D8CBBB;text-decoration:none" style-hover="color:#FF9C8F">Điều khoản sử dụng</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#A6947F">Liên hệ</span>
-          <a href="#" onClick="{{ contactEmail }}" style="font-size:13.5px;color:#D8CBBB;text-decoration:none;cursor:pointer" style-hover="color:#FF9C8F">Gửi email</a>
-          <a href="{{ playHref }}" style="font-size:13.5px;color:#D8CBBB;text-decoration:none" style-hover="color:#FF9C8F">Google Play</a>
-        </div>
-        <div style="display:flex;flex-direction:column;gap:10px">
-          <span style="font-size:11.5px;font-weight:800;letter-spacing:1.4px;text-transform:uppercase;color:#A6947F">Mạng xã hội</span>
-          <a href="#" style="font-size:13.5px;color:#D8CBBB;text-decoration:none" style-hover="color:#FF9C8F">Facebook</a>
-          <a href="#" style="font-size:13.5px;color:#D8CBBB;text-decoration:none" style-hover="color:#FF9C8F">YouTube</a>
-          <a href="#" style="font-size:13.5px;color:#D8CBBB;text-decoration:none" style-hover="color:#FF9C8F">Zalo</a>
-        </div>
+      <div class="plan sf pro denim">
+        <h3>Lịch Việt Pro</h3>
+        <p class="price">130.000₫</p>
+        <p class="terms">Trả một lần qua Google Play, dùng vĩnh viễn, không tự gia hạn.</p>
+        <dl class="pros">
+          <div><dt>Việc nhà</dt><dd>Giỗ, sinh nhật và ngày riêng, theo âm hoặc dương, tự lặp lại hằng năm.</dd></div>
+          <div><dt>Nhắc theo ý bạn</dt><dd>Chọn giờ báo, báo trước tới 30 ngày, nhắc lại mỗi ngày.</dd></div>
+          <div><dt>Mười tiện ích</dt><dd>Đủ cỡ cho màn hình chính, từ tờ lịch tới đếm ngược Tết.</dd></div>
+          <div><dt>Sao lưu</dt><dd>Xuất và nhập sự kiện bằng tệp JSON hoặc ICS khi đổi máy.</dd></div>
+          <div><dt>Google Calendar</dt><dd>Xem lịch đã có trên máy ngay trong tab Sự kiện.</dd></div>
+          <div><dt>18 màu nhấn</dt><dd><ul class="dyes" aria-hidden="true"><sc-for list="{{ dyes }}" as="d"><li style="background:{{ d }}"></li></sc-for></ul></dd></div>
+        </dl>
       </div>
     </div>
-    <div style="border-top:1px solid rgba(216,203,187,.18);margin-top:34px;padding-top:18px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:12px;opacity:.65">
-      <span>© 2026 Âm Lịch Việt Nam. Bảo lưu mọi quyền.</span>
-      <span>Làm với ♥ tại Việt Nam</span>
+  </div>
+</section>
+
+<section data-screen-label="Giờ Việt Nam" aria-labelledby="h-gio-viet-nam">
+  <div class="wrap true">
+    <div>
+      <h2 id="h-gio-viet-nam">Tính theo giờ Việt Nam.</h2>
+      <p class="lead">Ngày sóc và trung khí được tính bằng thuật toán thiên văn ở múi giờ UTC+7. Chênh một giờ với Bắc Kinh là đủ để có năm hai nước ăn Tết khác ngày.</p>
+      <p class="lead">Mọi phép tính chạy ngay trên máy, nên không cần mạng. Ứng dụng không có quảng cáo, không bắt tạo tài khoản, không theo dõi bạn.</p>
     </div>
+    <div class="tbl sf">
+      <table>
+        <caption>Những năm Tết lệch nhau</caption>
+        <thead><tr><th scope="col">Năm</th><th scope="col">Việt Nam</th><th scope="col">Trung Quốc</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">1985</th><td class="vn">21/01</td><td>20/02</td></tr>
+          <tr><th scope="row">2007</th><td class="vn">17/02</td><td>18/02</td></tr>
+          <tr><th scope="row">2030</th><td class="vn">02/02</td><td>03/02</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-nav="faq" data-screen-label="Hỏi đáp" aria-labelledby="h-faq">
+  <div class="wrap faq">
+    <h2 id="h-faq">Hỏi thêm chút nữa</h2>
+    <div class="asks sf">
+      <sc-for list="{{ asks }}" as="f"><details><summary>{{ f.q }}<span class="ic" aria-hidden="true">expand_more</span></summary><p>{{ f.a }}</p></details></sc-for>
+    </div>
+  </div>
+</section>
+
+<section class="last" data-screen-label="Lời mời" aria-labelledby="h-loi-moi">
+  <div class="wrap last-in">
+    <div class="last-say">
+      <h2 id="h-loi-moi">Năm mới, bỏ một cuốn lịch vào túi áo.</h2>
+      <div class="get">
+        <sc-if value="{{ released }}"><a class="btn" href="{{ playHref }}"><span class="ic" aria-hidden="true">play_arrow</span>Tải trên Google Play</a></sc-if>
+        <sc-if value="{{ soon }}"><span class="soon"><span class="ic" aria-hidden="true">schedule</span>Sắp có trên Google Play</span></sc-if>
+      </div>
+    </div>
+    <div class="pocket" aria-hidden="true">
+      <div class="phone"><div class="screen"><img src="assets/shots/{{ look }}/man-lich.webp" width="680" height="1526" loading="lazy" decoding="async" alt=""></div></div>
+      <div class="pocket-front sf"><svg viewBox="18 18 72 72" aria-hidden="true"><rect x="18" y="18" width="72" height="72" fill="#9B2226"/><path transform="translate(30 27) scale(2.25)" fill="#E5C36A" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.64-.11 2.4-.33-2.61-1.16-4.4-3.74-4.4-6.67s1.79-5.51 4.4-6.67C13.64 3.11 12.83 3 12 3z"/></svg></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <a class="brand" href="#dau-trang">
+      <svg viewBox="18 18 72 72" aria-hidden="true"><rect x="18" y="18" width="72" height="72" fill="#9B2226"/><path transform="translate(30 27) scale(2.25)" fill="#E5C36A" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9c.83 0 1.64-.11 2.4-.33-2.61-1.16-4.4-3.74-4.4-6.67s1.79-5.51 4.4-6.67C13.64 3.11 12.83 3 12 3z"/></svg>
+      <span>Âm Lịch Việt Nam</span>
+    </a>
+    <a href="privacy.html">Chính sách quyền riêng tư</a>
+    <a href="terms.html">Điều khoản sử dụng</a>
+    <a href="#" onClick="{{ contactEmail }}">Gửi email</a>
+    <p class="end">© 2026 Âm Lịch Việt Nam. Bảo lưu mọi quyền.</p>
   </div>
 </footer>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props="{&quot;playUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;#&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Liên kết&quot;}, &quot;showQr&quot;: {&quot;editor&quot;: &quot;boolean&quot;, &quot;default&quot;: true, &quot;tsType&quot;: &quot;boolean&quot;, &quot;section&quot;: &quot;Khối CTA&quot;}}">
+<script type="text/x-dc" data-dc-script data-props="{&quot;playUrl&quot;: {&quot;editor&quot;: &quot;text&quot;, &quot;default&quot;: &quot;https://play.google.com/store/apps/details?id=com.dn.android.lunarcalendar&quot;, &quot;tsType&quot;: &quot;string&quot;, &quot;section&quot;: &quot;Liên kết&quot;}}">
+// LAUNCH DAY: change false to true. Every "Sắp có trên Google Play" label then becomes a download button.
+const RELEASED = false;
+
+// The app's themes, in the order its Settings lists them. Each id is also a CSS [data-skin] and the
+// folder prefix of its screenshots: assets/shots/<id>-<light|dark>/. `bar` colours the browser's own bar.
+const SKINS = [
+  {id: 'mac-dinh', name: 'Mặc định', bar: ['#EFEDF1', '#201F22']},
+  {id: 'o-lich', name: 'Ô lịch', bar: ['#E9E7EB', '#2B292D']},
+  {id: 'so-tay', name: 'Sổ tay', bar: ['#FBF6EC', '#231F1C']},
+  {id: 'the-noi', name: 'Thẻ nổi', bar: ['#FFFFFF', '#2A282D']},
+  {id: 'lich-bloc', name: 'Lịch bloc', bar: ['#FFF3E4', '#2A2320']},
+  {id: 'kinh', name: 'Kính', bar: ['#F0DAD2', '#1C202C']},
+  {id: 'vai', name: 'Vải', bar: ['#3D5A80', '#141C2B']}
+];
+
+const TABS = [
+  {id: 'lich', name: 'Lịch', note: 'Lịch: ngày dương, ngày âm và Can Chi trên một màn hình.',
+   alt: 'Màn Lịch: tháng 1/2027 năm Bính Ngọ, hôm nay thứ Ba 19 là ngày 12 tháng 12 âm lịch, ngày hoàng đạo Thanh Long.'},
+  {id: 'doi', name: 'Đổi ngày', note: 'Đổi ngày: quay bánh xe, kết quả hiện ngay bên dưới.',
+   alt: 'Màn Đổi ngày: 19/01/2027 dương lịch là ngày 12 tháng 12 âm lịch, ngày Mậu Tuất, tháng Tân Sửu, năm Bính Ngọ.'},
+  {id: 'gio', name: 'Giờ', note: 'Giờ: giờ tốt kế tiếp và đủ 12 giờ trong ngày.',
+   alt: 'Màn Giờ lúc 09:20: đang là giờ Đinh Tỵ hoàng đạo, giờ tốt tiếp theo là 15:00 đến 17:00.'},
+  {id: 'sk', name: 'Sự kiện', note: 'Sự kiện: việc nhà và ngày lễ, việc gần nhất đứng đầu.',
+   alt: 'Màn Sự kiện: giỗ ông nội còn 4 ngày, rồi tới sinh nhật mẹ, Tết Ông Công Ông Táo và Tết Nguyên Đán.'},
+  {id: 'cd', name: 'Cài đặt', note: 'Cài đặt: bảy chủ đề, nền tối, chữ lớn.',
+   alt: 'Màn Cài đặt: bảy giao diện chủ đề kèm hình xem trước, công tắc Chế độ tối và Chữ lớn.'}
+];
+
+const NAV = [
+  {id: 'chu-de', name: 'Chủ đề'},
+  {id: 'tinh-nang', name: 'Tính năng'},
+  {id: 'tien-ich', name: 'Tiện ích'},
+  {id: 'pro', name: 'Pro'},
+  {id: 'faq', name: 'Hỏi đáp'}
+];
+
+const ASKS = [
+  {q: 'Có cần mạng không?', a: 'Không. Lịch, giờ hoàng đạo và đổi ngày đều tính ngay trên máy, nên dùng được trên máy bay, ở quê mất sóng hay ở nước ngoài. Chỉ lúc mua Pro mới cần mạng để Google Play xử lý thanh toán.'},
+  {q: 'Ngày âm có đúng với lịch treo tường không?', a: 'Có, vì cùng tính theo giờ Việt Nam. Riêng các năm trước 1968, miền Bắc còn dùng múi giờ UTC+8, nên vài ngày có thể khác tờ lịch in thời đó.'},
+  {q: 'Ngày hoàng đạo và hắc đạo từ đâu ra?', a: 'Mỗi ngày có một vị trong mười hai vị thần trực, xếp theo chi của ngày và tháng âm. Gặp Thanh Long, Minh Đường, Kim Quỹ, Bảo Quang, Ngọc Đường hay Tư Mệnh là ngày hoàng đạo. Gặp Thiên Hình, Chu Tước, Bạch Hổ, Thiên Lao, Huyền Vũ hay Câu Trần là ngày hắc đạo.'},
+  {q: 'Nhắc mùng 1, rằm và ngày lễ thế nào?', a: 'Bật trong Cài đặt. Sáng hôm đó, lúc 7 giờ, máy gửi một thông báo. Bản Pro cho đổi giờ báo, báo trước tới 30 ngày và nhắc cả việc nhà của bạn.'},
+  {q: 'Thêm tiện ích vào màn hình chính ra sao?', a: 'Nhấn giữ màn hình chính, chọn Tiện ích rồi tìm tên ứng dụng. Trong Cài đặt của ứng dụng cũng có nút Thêm tiện ích màn hình chính. Tiện ích thuộc bản Pro.'},
+  {q: 'Đổi điện thoại có phải mua lại Pro không?', a: 'Không. Dùng đúng tài khoản Google Play đã mua thì Pro tự có lại. Sự kiện của bạn thì xuất ra tệp ở máy cũ rồi nhập vào máy mới.'},
+  {q: 'Ứng dụng có đọc lịch Google của tôi không?', a: 'Chỉ khi bạn bật và cấp quyền. Ứng dụng đọc các lịch đã có trên máy để hiện chung trong tab Sự kiện, không sửa và không xoá gì trong lịch của bạn.'},
+  {q: 'Nhà phát triển nhận được dữ liệu gì của tôi?', a: 'Không gì cả. Ứng dụng không có máy chủ, không tài khoản, không quảng cáo và không công cụ theo dõi. Thẻ thanh toán do Google Play xử lý, chúng tôi không nhìn thấy.'}
+];
+
+const DYES = ['#B3261E', '#E01B5D', '#C4527A', '#A82E44', '#C86049', '#F5811F', '#E8A100', '#7CB518', '#7D8F38', '#5F8A6C', '#17A45C', '#12A594', '#1B7A99', '#0E8FC4', '#3A63B5', '#5C7E9E', '#6E6E75', '#A5714D'];
+
+const folder = ({skin, dark}) => `${skin}-${dark ? 'dark' : 'light'}`;
+const shotOf = (look, name) => `assets/shots/${folder(look)}/${name}.webp`;
+
 class Component extends DCLogic {
-  state = {dark: false, landTab: 0, proTab: 0};
+  // The script in <head> has already dressed <html>; start from what it chose.
+  // `want` is what the visitor picked, `worn` what the page is wearing: they differ while a screenshot loads.
+  state = {
+    worn: {skin: document.documentElement.dataset.skin || 'vai', dark: document.documentElement.classList.contains('dark')},
+    want: {skin: document.documentElement.dataset.skin || 'vai', dark: document.documentElement.classList.contains('dark')},
+    tab: 'lich', tapped: false, menu: false, here: ''
+  };
 
-  landShots = [
-    {src: 'ngang-lich.webp', label: 'Lịch', i: 'calendar_month',
-     t: 'Lưới tháng ở giữa, chi tiết ngày và giờ tốt bên phải',
-     alt: 'Màn hình Lịch khi xoay ngang: thanh điều hướng bên trái, lưới tháng ở giữa và thẻ chi tiết ngày kèm giờ tốt bên phải'},
-    {src: 'ngang-doi-ngay.webp', label: 'Đổi ngày', i: 'swap_vert',
-     t: 'Bánh xe chọn ngày và kết quả nằm cạnh nhau',
-     alt: 'Màn hình Đổi ngày khi xoay ngang: bánh xe chọn ngày bên trái, kết quả âm lịch bên phải'},
-    {src: 'ngang-gio.webp', label: 'Giờ', i: 'schedule',
-     t: 'Cả 12 giờ Can Chi hiện trong một khung, không phải cuộn',
-     alt: 'Màn hình Giờ khi xoay ngang: dải 12 giờ Can Chi và danh sách giờ chia ba cột'},
-    {src: 'ngang-su-kien.webp', label: 'Sự kiện', i: 'celebration',
-     t: 'Danh sách ngày lễ và chi tiết sự kiện song song',
-     alt: 'Màn hình Sự kiện khi xoay ngang: danh sách ngày lễ bên trái, chi tiết sự kiện bên phải'},
-    {src: 'ngang-cai-dat.webp', label: 'Cài đặt', i: 'tune',
-     t: 'Mục lục cài đặt bên trái, tuỳ chọn bên phải',
-     alt: 'Màn hình Cài đặt khi xoay ngang: danh mục cài đặt bên trái, tuỳ chọn giao diện bên phải'}
-  ];
-
-  proShots = [
-    {src: 'widget-man-hinh-chinh.webp', label: 'Widget', i: 'widgets',
-     t: 'Giờ hoàng đạo và sự kiện sắp tới ngay trên màn hình chính',
-     alt: 'Màn hình chính điện thoại với tiện ích giờ hoàng đạo và tiện ích sự kiện sắp tới'},
-    {src: 'widget-chon.webp', label: 'Chọn tiện ích', i: 'dashboard_customize',
-     t: 'Bốn kiểu tiện ích để đưa ra màn hình chính',
-     alt: 'Màn hình Chọn tiện ích: bốn mẫu widget ngày âm lịch, giờ hoàng đạo và giờ tốt kế tiếp'},
-    {src: 'cai-dat-pro.webp', label: 'Chủ đề màu', i: 'palette',
-     t: '18 chủ đề màu và năm kiểu lưới lịch',
-     alt: 'Màn hình Cài đặt: huy hiệu Lịch Việt Pro, năm kiểu lưới lịch và bảng 18 chủ đề màu'},
-    {src: 'cai-dat-nhac-nho.webp', label: 'Nhắc nhở', i: 'notifications_active',
-     t: 'Chọn giờ báo, báo trước và nhắc sự kiện cá nhân',
-     alt: 'Màn hình Cài đặt: các công tắc nhắc nhở sự kiện, mùng 1 và ngày rằm, sự kiện cá nhân và giờ báo'},
-    {src: 'cai-dat-sao-luu.webp', label: 'Sao lưu', i: 'backup',
-     t: 'Xuất và nhập JSON, ICS, đồng bộ Google Calendar',
-     alt: 'Màn hình Cài đặt: xuất và nhập dữ liệu, đồng bộ Google Calendar và thông tin ứng dụng'}
-  ];
+  shots = {};
 
   componentDidMount() {
-    let saved = null;
-    try { saved = localStorage.getItem('alvn-theme'); } catch (e) {}
-    if (saved === 'dark') { document.body.classList.add('dark'); this.setState({dark: true}); }
-    const els = Array.from(document.querySelectorAll('[data-reveal]'));
-    els.forEach(el => {
-      if (el.getBoundingClientRect().top > window.innerHeight * 0.95) {
-        el.style.opacity = '0'; el.style.transform = 'translateY(26px)';
-        el.style.transition = 'opacity .65s ease, transform .65s ease';
-      }
-    });
-    // Each gallery renders one shot at a time, so the rest are not in the DOM.
-    // Warm them once the page is idle; a tab switch then paints instantly.
-    const warm = () => [...this.landShots, ...this.proShots]
-      .forEach(sh => { const im = new Image(); im.src = 'assets/' + sh.src; });
-    if (window.requestIdleCallback) requestIdleCallback(warm, {timeout: 3000});
-    else setTimeout(warm, 1200);
-
-    this._io = new IntersectionObserver(entries => entries.forEach(e => {
-      if (e.isIntersecting) { e.target.style.opacity = '1'; e.target.style.transform = 'none'; this._io.unobserve(e.target); }
-    }), {threshold: 0.12});
-    els.forEach(el => this._io.observe(el));
-  }
-  componentWillUnmount() { if (this._io) this._io.disconnect(); }
-
-  // One tabbed gallery: a segmented control plus the shot it selects. Returns the
-  // flattened keys the template binds (<name>Tabs, <name>ShotSrc, …) so the markup
-  // never needs dotted paths on a top-level value. The active tab is flagged with
-  // aria-selected and painted from CSS — a bound inline style does not survive, the
-  // runtime hoists each sc-for item's first-render style into a generated class.
-  gallery(name, stateKey, shots) {
-    const active = this.state[stateKey] ?? 0;
-    const shot = shots[active] ?? shots[0];
-    return {
-      [name + 'Tabs']: shots.map((sh, i) => ({
-        label: sh.label,
-        selected: i === active ? 'true' : 'false',
-        select: () => this.setState({[stateKey]: i})
-      })),
-      [name + 'ShotSrc']: shot.src,
-      [name + 'ShotAlt']: shot.alt,
-      [name + 'ShotIcon']: shot.i,
-      [name + 'ShotCaption']: shot.t
+    this.paintBar(this.state.worn);
+    this.watch = new IntersectionObserver(entries => entries.forEach(e => {
+      const id = e.target.dataset.nav;
+      if (e.isIntersecting) this.setState({here: id});
+      else if (this.state.here === id) this.setState({here: ''});
+    }), {rootMargin: '-45% 0px -54% 0px'});
+    document.querySelectorAll('[data-nav]').forEach(el => this.watch.observe(el));
+    this.onKey = e => { if (e.key === 'Escape' && this.state.menu) this.setState({menu: false}); };
+    document.addEventListener('keydown', this.onKey);
+    // Remember where the last press was, for the reveal. While a reveal runs, the browser shows a picture
+    // of the page and presses land on <html>: end it, then hand the click to whatever is really there.
+    this.onPress = e => {
+      this.press = {x: e.clientX, y: e.clientY, at: performance.now()};
+      this.reveal?.skipTransition();
     };
+    this.onClick = e => {
+      if (e.target !== document.documentElement) return;
+      const under = document.elementFromPoint(e.clientX, e.clientY);
+      if (under && under !== e.target) under.click();
+    };
+    document.addEventListener('pointerdown', this.onPress, true);
+    document.addEventListener('click', this.onClick, true);
+    // The browser looked for the link's section before this page was built, so go there now.
+    const section = location.hash.length > 1 && document.getElementById(location.hash.slice(1));
+    if (section && !scrollY) section.scrollIntoView({behavior: 'instant'});
+  }
+  componentWillUnmount() {
+    this.watch?.disconnect();
+    document.removeEventListener('keydown', this.onKey);
+    document.removeEventListener('pointerdown', this.onPress, true);
+    document.removeEventListener('click', this.onClick, true);
+  }
+
+  // Resolves once a screenshot is decoded (or has failed). Keeping the Image keeps the swap instant.
+  fetchShot(src) {
+    if (!this.shots[src]) {
+      const im = new Image();
+      im.src = src;
+      this.shots[src] = {im, ready: im.decode().catch(() => {})};
+    }
+    return this.shots[src].ready;
+  }
+
+  paintBar({skin, dark}) {
+    document.querySelector('meta[name="theme-color"]')
+      ?.setAttribute('content', SKINS.find(s => s.id === skin).bar[dark ? 1 : 0]);
+  }
+
+  // Changes the page's theme. After a tap or click, the new theme opens out from that point.
+  // With the keyboard, or when the visitor asks for less motion, the change is immediate.
+  async wear(change) {
+    const look = {...this.state.want, ...change};
+    const from = this.press && performance.now() - this.press.at < 900 ? this.press : null;
+    const turn = this.turn = (this.turn || 0) + 1;
+    this.setState({want: look});
+    try {
+      localStorage.setItem('alvn-skin', look.skin);
+      localStorage.setItem('alvn-theme', look.dark ? 'dark' : 'light');
+    } catch (e) {}
+    const late = new Promise(done => setTimeout(done, 1200));
+    await Promise.race([this.fetchShot(shotOf(look, 'man-' + this.state.tab)), late]);
+    if (turn !== this.turn) return;
+
+    const root = document.documentElement;
+    const dress = () => {
+      root.dataset.skin = look.skin;
+      root.classList.toggle('dark', look.dark);
+      this.paintBar(look);
+      ReactDOM.flushSync(() => this.setState({worn: look}));
+    };
+    if (!from || !document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches) return dress();
+    const reveal = this.reveal = document.startViewTransition(dress);
+    reveal.finished.finally(() => { if (this.reveal === reveal) this.reveal = null; });
+    reveal.ready.then(() => {
+      const {x, y} = from;
+      const reach = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      root.animate({clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${reach}px at ${x}px ${y}px)`]},
+        {duration: 460, easing: 'cubic-bezier(.3,0,.2,1)', pseudoElement: '::view-transition-new(root)'});
+    }).catch(() => {}); // ended early by another press
   }
 
   renderVals() {
+    const {worn, want, tab, tapped, menu, here} = this.state;
+    const shown = TABS.find(t => t.id === tab);
     return {
+      released: RELEASED,
+      soon: !RELEASED,
       playHref: this.props.playUrl ?? '#',
-      showQr: this.props.showQr ?? true,
-      themeIcon: this.state.dark ? 'light_mode' : 'dark_mode',
-      toggleTheme: () => {
-        const d = !this.state.dark;
-        document.body.classList.toggle('dark', d);
-        try { localStorage.setItem('alvn-theme', d ? 'dark' : 'light'); } catch (e) {}
-        this.setState({dark: d});
+      look: folder(worn),
+
+      nav: NAV.map(n => ({href: '#' + n.id, name: n.name, here: n.id === here ? 'true' : undefined})),
+      menuOpen: menu ? 'true' : 'false',
+      toggleMenu: () => this.setState({menu: !menu}),
+      closeMenu: () => { if (menu) this.setState({menu: false}); },
+
+      skins: SKINS.map(s => ({
+        id: s.id, name: s.name, on: s.id === want.skin,
+        pick: () => this.wear({skin: s.id})
+      })),
+      fetchSkins: () => {
+        if (navigator.connection?.saveData) return;
+        SKINS.forEach(s => this.fetchShot(shotOf({...want, skin: s.id}, 'man-' + tab)));
       },
-      contactEmail: (e) => {
+      darkPressed: want.dark ? 'true' : 'false',
+      darkIcon: want.dark ? 'light_mode' : 'dark_mode',
+      toggleDark: () => this.wear({dark: !want.dark}),
+
+      tab,
+      tabAlt: shown.alt,
+      tabNote: tapped ? shown.note : 'Chạm vào thanh dưới của điện thoại để mở màn khác.',
+      tabs: TABS.map(t => ({
+        name: t.name, on: t.id === tab ? 'true' : 'false',
+        open: () => this.setState({tab: t.id, tapped: true})
+      })),
+      fetchTabs: () => {
+        if (navigator.connection?.saveData) return;
+        TABS.forEach(t => this.fetchShot(shotOf(worn, 'man-' + t.id)));
+      },
+
+      dyes: DYES,
+      asks: ASKS,
+      // Assembled on click, so the address never sits in the page for scrapers to collect.
+      contactEmail: e => {
         if (e && e.preventDefault) e.preventDefault();
         const u = ['minhducnguyen189', 'gmail.com'];
         window.location.href = 'mail' + 'to:' + u[0] + '@' + u[1];
-      },
-      features: [
-        {i: 'calendar_month', t: 'Lịch tháng âm – dương', d: 'Ngày dương và ngày âm trên cùng một ô lịch. Mùng 1, ngày rằm và ngày lễ nổi bật ngay khi lướt qua.'},
-        {i: 'schedule', t: 'Giờ hoàng đạo', d: 'Mặt đồng hồ 12 giờ Can Chi cho biết giờ nào đang tốt — chọn đúng giờ đẹp cho việc quan trọng.'},
-        {i: 'auto_awesome', t: 'Ngày hoàng đạo, hắc đạo', d: 'Mỗi ngày được luận theo Thanh Long, Minh Đường, Kim Quỹ… Xem nhanh ngày tốt trước khi định việc lớn.'},
-        {i: 'swap_vert', t: 'Đổi ngày dương ↔ âm', d: 'Tra ngày giỗ, ngày cưới, sinh nhật âm lịch trong vài giây — đổi hai chiều, từ năm 1900 đến 2100.'},
-        {i: 'celebration', t: 'Sự kiện & ngày lễ', d: 'Tết, Rằm tháng Giêng, Giỗ Tổ, Vu Lan… đếm ngược sẵn từng ngày để bạn không bao giờ bị động.'},
-        {i: 'cloud_off', t: '100% offline & riêng tư', d: 'Không quảng cáo, không thu thập dữ liệu, không cần mạng. Mở là chạy, kể cả khi ở nước ngoài.'}
-      ],
-      ...this.gallery('land', 'landTab', this.landShots),
-      proBenefits: [
-        {i: 'cake', t: 'Sự kiện cá nhân', d: 'Giỗ, sinh nhật theo âm hoặc dương lịch — tự nhắc lại hằng năm, không phải nhập lại.'},
-        {i: 'notifications_active', t: 'Nhắc nhở tuỳ chỉnh', d: 'Chọn giờ báo trong ngày và số ngày báo trước, thay vì mốc 7:00 mặc định.'},
-        {i: 'palette', t: '18 chủ đề màu', d: 'Đổi màu nhấn của toàn ứng dụng — từ đỏ may mắn tới lục bảo, lam đêm, nâu cà phê.'},
-        {i: 'widgets', t: 'Tiện ích màn hình chính', d: 'Bốn kiểu widget: ngày âm hôm nay, giờ hoàng đạo, giờ tốt kế tiếp và sự kiện sắp tới.'},
-        {i: 'backup', t: 'Sao lưu & xuất dữ liệu', d: 'Xuất sự kiện ra tệp JSON hoặc lịch ICS, nhập lại khi đổi máy.'},
-        {i: 'event_repeat', t: 'Đồng bộ Google Calendar', d: 'Đưa sự kiện từ lịch trên máy vào tab Sự kiện để xem chung một chỗ.'}
-      ],
-      ...this.gallery('pro', 'proTab', this.proShots),
-      steps: [
-        {n: '01', i: 'download', t: 'Tải và mở', d: 'Cài từ Google Play rồi mở — không cần tài khoản, không cần thiết lập gì thêm.'},
-        {n: '02', i: 'today', t: 'Xem hôm nay', d: 'Ngày âm, Can Chi và giờ hoàng đạo của hôm nay hiện ngay trên màn hình đầu tiên.'},
-        {n: '03', i: 'notifications_active', t: 'Tra cứu & ghi nhớ', d: 'Lướt xem tháng, đổi ngày khi cần và bật nhắc mùng 1, ngày rằm để không quên lễ.'}
-      ],
-      quotes: [
-        {t: 'Đúng cái lịch treo tường của bà, nhưng nằm gọn trong túi. Tra ngày giỗ nhanh lắm.', a: 'H', n: 'Cô Hạnh · Hà Nội'},
-        {t: 'Mở lên là thấy giờ hoàng đạo, khỏi phải tra sách. Không quảng cáo là điểm ăn tiền.', a: 'M', n: 'Anh Minh · Đà Nẵng'},
-        {t: 'Đi công tác nước ngoài không có mạng vẫn xem được lịch âm, gọi về nhà đúng ngày rằm.', a: 'T', n: 'Chị Thu · TP. Hồ Chí Minh'}
-      ],
-      faqs: [
-        {q: 'Âm Lịch Việt Nam có cần kết nối mạng không?', a: 'Không. Toàn bộ lịch âm – dương, giờ hoàng đạo và bộ đổi ngày đều được tính ngay trên máy. Bạn có thể dùng khi đi máy bay, về quê mất sóng hay ở nước ngoài. Chỉ riêng lúc mua Lịch Việt Pro mới cần mạng để Google Play xử lý thanh toán.'},
-        {q: 'Cách tính lịch âm có chính xác không?', a: 'Ứng dụng tính điểm sóc và trung khí theo thuật toán thiên văn với múi giờ Việt Nam (GMT+7), được đối chiếu với Tết và các ngày rằm qua nhiều năm — trùng khớp với lịch bloc truyền thống. Tra cứu được từ năm 1900 đến 2100.'},
-        {q: 'Ứng dụng có miễn phí không?', a: 'Phần lõi miễn phí và không quảng cáo: lịch tháng âm – dương với 5 kiểu lưới, giờ hoàng đạo, ngày tốt xấu, đổi ngày dương ↔ âm, danh sách ngày lễ, chế độ tối và nhắc mùng 1 – ngày rằm. Bản Lịch Việt Pro là tuỳ chọn, trả một lần 130.000₫.'},
-        {q: 'Lịch Việt Pro gồm những gì?', a: 'Sự kiện cá nhân (giỗ, sinh nhật âm hoặc dương lịch, tự nhắc hằng năm), nhắc nhở tuỳ chỉnh giờ báo và thời gian báo trước, 18 chủ đề màu, tiện ích màn hình chính, sao lưu – xuất sự kiện ra JSON hoặc ICS, và đồng bộ với Google Calendar. Thanh toán một lần qua Google Play, không tự động gia hạn; cài lại hay đổi máy vẫn còn.'},
-        {q: 'Có tiện ích (widget) cho màn hình chính không?', a: 'Có, trong bản Pro. Bốn kiểu: ngày dương – âm hôm nay, giờ hoàng đạo hiện tại, danh sách giờ tốt kế tiếp và sự kiện sắp tới. Widget có thể dùng màu nhấn của ứng dụng và nền kính mờ để nhìn thấy hình nền phía sau.'},
-        {q: 'Dùng trên máy tính bảng hoặc xoay ngang được không?', a: 'Được. Khi màn hình rộng, thanh điều hướng chuyển sang cạnh trái và mỗi màn hình tách làm hai cột — lịch kèm chi tiết ngày, danh sách sự kiện kèm nội dung, cài đặt kèm mục lục.'},
-        {q: 'Dữ liệu của tôi có bị thu thập không?', a: 'Không. Ứng dụng không tích hợp quảng cáo hay công cụ phân tích, mọi sự kiện bạn thêm chỉ nằm trên máy. Thanh toán Pro do Google Play xử lý — chúng tôi không thấy thông tin thẻ của bạn. Nếu bật đồng bộ Google Calendar, ứng dụng chỉ đọc lịch sẵn có trên máy sau khi bạn cấp quyền; không có dữ liệu nào được gửi đi đâu cả.'},
-        {q: 'Nhắc mùng 1, ngày rằm hoạt động thế nào?', a: 'Bật trong mục Cài đặt, ứng dụng sẽ gửi thông báo vào mùng 1 và ngày rằm hằng tháng — tính năng này miễn phí. Bản Pro cho phép đổi giờ báo và đặt báo trước vài ngày. Bạn có thể tắt bất cứ lúc nào.'}
-      ]
+      }
     };
   }
 }
